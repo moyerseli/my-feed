@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>My Feed</title>
 <meta name="claude:search" content="A personal daily feed page with two tabs. The Feed tab opens with a brain teaser, then summarizes what AI builders and creators are discussing, followed by materials science news and a short lesson. The Stocks tab lists daily price moves and news for a set of stock holdings. Like a morning briefing or newsletter dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 :root{--bg:#fafaf8;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--border:#e4e3de;--accent:#3a5bd9;--up:#1a7f37;--down:#c62828;--chip:#f0efea}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--card:#1e1e1c;--text:#ecebe6;--muted:#9a9993;--border:#33332f;--accent:#8aa4ff;--up:#4ac26b;--down:#ff6b6b;--chip:#2a2a27}}
@@ -41,19 +42,65 @@ th:first-child,td:first-child{text-align:left}
 .tag{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 7px;font-size:.78rem;color:var(--muted);margin-left:6px}
 .hidden{display:none}
 footer{margin:30px 0 50px;font-size:.85rem;color:var(--muted)}
+
+:root,:root[data-theme]{--bg:#05080d;--card:#0b111a;--text:#d7e0ea;--muted:#7a8899;--border:#1c2633;--accent:#ffb627;--up:#22e07a;--down:#ff4d5e;--chip:#121b27}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px}
+h1,h2,h3,.tabs button,table,.tag{font-family:'JetBrains Mono',monospace}
+h1{color:var(--accent);font-size:1.1rem}
+h2{font-size:1rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:6px}
+h2::before{content:'> '}
+.card{border-radius:2px;border-color:var(--border)}
+.tabs button{border-radius:2px;background:var(--card);color:var(--muted)}
+.tabs button.active{background:var(--accent);color:#05080d;border-color:var(--accent)}
+td,th{border-color:var(--border)}
+
+body{display:block}
+#side{position:fixed;top:0;left:0;bottom:0;width:240px;background:#070b11;border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:18px;z-index:20;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace}
+.brand b{display:block;color:var(--accent);font-size:15px}.brand span{color:var(--muted);font-size:12px}
+nav{display:flex;flex-direction:column;gap:4px}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin:12px 0 4px}
+.nav,nav a{font-family:'JetBrains Mono',monospace;font-size:14px;text-align:left;padding:10px 12px;border-radius:3px;border:1px solid transparent;background:none;color:var(--text);text-decoration:none;cursor:pointer;min-height:40px}
+.nav:hover,nav a:hover{background:var(--chip)}
+.nav.active{background:var(--accent);color:#05080d;font-weight:700}
+.nav:focus-visible,nav a:focus-visible,#menu:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+main.wrap{margin-left:240px;max-width:none;padding:8px 40px}
+main.wrap>div,main.wrap>footer{max-width:800px}
+#menu{display:none}
+@media(max-width:800px){
+#side{transform:translateX(-100%);transition:transform .2s}
+body.open #side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+main.wrap{margin-left:0;padding:8px 16px 8px 64px}
+#menu{display:block;position:fixed;top:12px;left:10px;z-index:30;width:44px;height:44px;border-radius:4px;border:1px solid var(--border);background:#070b11;color:var(--accent);font-size:20px;cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>My Feed · Sunday, Dec 20, 2026</h1>
-<div class="tabs"><button id="b-feed" class="active">Feed</button><button id="b-stocks">Stocks</button></div>
-</div></header>
 
+<button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<aside id="side">
+<div class="brand"><svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="14" fill="#1b2a6b"/><ellipse cx="32" cy="32" rx="15" ry="12" fill="none" stroke="#ffb627" stroke-width="5"/><path d="M32 10V54" stroke="#ffb627" stroke-width="5" stroke-linecap="round"/></svg><div><b>MY_FEED</b><span>SUN 2026-12-20</span></div></div>
+<nav>
+<p class="lbl">// views</p>
+<button id="b-feed" class="nav active">Feed</button>
+<button id="b-stocks" class="nav">Stocks</button>
+<p class="lbl">// feed</p>
+<a href="#teaser" data-t="feed">Brain teaser</a>
+<a href="#people" data-t="feed">What people are saying</a>
+<a href="#materials" data-t="feed">Materials news</a>
+<a href="#learn" data-t="feed">Learn one thing</a>
+<p class="lbl">// stocks</p>
+<a href="#holdings" data-t="stocks">Holdings table</a>
+</nav>
+<p class="foot">Updated daily · Φ</p>
+</aside>
 <main class="wrap">
 <!-- ===================== FEED ===================== -->
 <div id="feed">
 
-<section>
+<section id="teaser">
 <h2>🧩 Brain teaser <span class="tag">Quant / probability</span></h2>
 <div class="card">
 <p><b>The even-roll die.</b> You roll a fair six-sided die over and over until you roll a 6, then stop. You're told that <i>every</i> roll in the sequence, including the final 6, came up even.</p>
@@ -75,7 +122,7 @@ footer{margin:30px 0 50px;font-size:.85rem;color:var(--muted)}
 </div>
 </section>
 
-<section>
+<section id="people">
 <h2>🗣️ What people are talking about</h2>
 <p class="muted">First run, so this covers Dec 17 to Dec 20. Four of your twelve creators had something new.</p>
 
@@ -150,7 +197,7 @@ footer{margin:30px 0 50px;font-size:.85rem;color:var(--muted)}
 <p class="muted"><b>Quiet today:</b> Andrej Karpathy, Andrew Wang, Cat Wu, Thariq, Peter Steinberger, Pieter Levels, Naval, a16z.</p>
 </section>
 
-<section>
+<section id="materials">
 <h2>🔬 Materials news</h2>
 
 <div class="card">
@@ -178,7 +225,7 @@ footer{margin:30px 0 50px;font-size:.85rem;color:var(--muted)}
 </div>
 </section>
 
-<section>
+<section id="learn">
 <h2>📘 Learn one thing: the Oliver-Pharr method</h2>
 <div class="card">
 <p>Nearly every nanoindentation hardness and modulus number you read, including the C60 result above, comes from the Oliver-Pharr method (1992). The problem it solves: at the nanoscale you can't image the indent to measure its area, so you have to get contact area from the load-displacement curve itself.</p>
@@ -200,7 +247,7 @@ E_r = (√π / 2β) · S / √A        (β ≈ 1.034 for Berkovich)
 
 <!-- ===================== STOCKS ===================== -->
 <div id="stocks" class="hidden">
-<section>
+<section id="holdings">
 <h2>📈 Your holdings</h2>
 <p class="muted">Markets were closed Saturday and Sunday. These are the closes from <b>Friday, Dec 18, 2026, 4:00 PM ET</b>, which was also a quadruple-witching day. Prices come from <a href="https://stockanalysis.com" target="_blank">StockAnalysis.com</a> daily history unless noted. This is the first run, so there's no "since last run" change yet.</p>
 <div class="card">
@@ -315,15 +362,21 @@ E_r = (√π / 2β) · S / √A        (β ≈ 1.034 for Berkovich)
 </main>
 
 <script>
+{
+const $=i=>document.getElementById(i);
 function show(t){
-  document.getElementById('feed').classList.toggle('hidden', t!=='feed');
-  document.getElementById('stocks').classList.toggle('hidden', t!=='stocks');
-  document.getElementById('b-feed').classList.toggle('active', t==='feed');
-  document.getElementById('b-stocks').classList.toggle('active', t==='stocks');
-  window.scrollTo(0,0);
+  $('feed').classList.toggle('hidden',t!=='feed');
+  $('stocks').classList.toggle('hidden',t!=='stocks');
+  $('b-feed').classList.toggle('active',t==='feed');
+  $('b-stocks').classList.toggle('active',t==='stocks');
 }
-document.getElementById('b-feed').addEventListener('click',()=>show('feed'));
-document.getElementById('b-stocks').addEventListener('click',()=>show('stocks'));
+function close(){document.body.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+$('b-feed').addEventListener('click',()=>{show('feed');scrollTo(0,0);close()});
+$('b-stocks').addEventListener('click',()=>{show('stocks');scrollTo(0,0);close()});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{show(a.dataset.t);close()}));
+$('menu').addEventListener('click',e=>{e.stopPropagation();const o=document.body.classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!$('side').contains(e.target))close()});
+}
 </script>
 </body>
 </html>

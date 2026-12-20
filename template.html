@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>My Feed</title>
+<meta name="claude:search" content="A personal daily feed page with two tabs. The Feed tab opens with a brain teaser, then summarizes what AI builders and creators are discussing, followed by materials science news and a short lesson. The Stocks tab lists daily price moves and news for a set of stock holdings. Like a morning briefing or newsletter dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#fafaf8;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--border:#e4e3de;--accent:#3a5bd9;--up:#1a7f37;--down:#c62828;--chip:#f0efea}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--card:#1e1e1c;--text:#ecebe6;--muted:#9a9993;--border:#33332f;--accent:#8aa4ff;--up:#4ac26b;--down:#ff6b6b;--chip:#2a2a27}}
+:root[data-theme=dark]{--bg:#141413;--card:#1e1e1c;--text:#ecebe6;--muted:#9a9993;--border:#33332f;--accent:#8aa4ff;--up:#4ac26b;--down:#ff6b6b;--chip:#2a2a27}
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+h1{font-size:1.15rem;margin:14px 0 8px}
+.tabs{display:flex;gap:6px;padding-bottom:10px}
+.tabs button{flex:1;padding:9px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;font-size:.95rem;cursor:pointer}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{margin:22px 0}
+h2{font-size:1.1rem;margin:0 0 10px;padding-top:6px}
+h3{font-size:1rem;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:12px 0}
+.muted{color:var(--muted);font-size:.88rem}
+a{color:var(--accent)}
+sup a{text-decoration:none;font-size:.75rem}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+details{margin-top:10px;border-top:1px dashed var(--border);padding-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.try{background:var(--chip);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.93rem}
+.eq{font-family:ui-monospace,Menlo,monospace;background:var(--chip);padding:8px 10px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
+.tag{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 7px;font-size:.78rem;color:var(--muted);margin-left:6px}
+.hidden{display:none}
+footer{margin:30px 0 50px;font-size:.85rem;color:var(--muted)}
+
+:root,:root[data-theme]{--bg:#05080d;--card:#0b111a;--text:#d7e0ea;--muted:#7a8899;--border:#1c2633;--accent:#ffb627;--up:#22e07a;--down:#ff4d5e;--chip:#121b27}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px}
+h1,h2,h3,.tabs button,table,.tag{font-family:'JetBrains Mono',monospace}
+h1{color:var(--accent);font-size:1.1rem}
+h2{font-size:1rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:6px}
+h2::before{content:'> '}
+.card{border-radius:2px;border-color:var(--border)}
+.tabs button{border-radius:2px;background:var(--card);color:var(--muted)}
+.tabs button.active{background:var(--accent);color:#05080d;border-color:var(--accent)}
+td,th{border-color:var(--border)}
+
+body{display:block}
+#side{position:fixed;top:0;left:0;bottom:0;width:240px;background:#070b11;border-right:1px solid var(--border);padding:20px 16px;display:flex;flex-direction:column;gap:18px;z-index:20;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;font-family:'JetBrains Mono',monospace}
+.brand b{display:block;color:var(--accent);font-size:15px}.brand span{color:var(--muted);font-size:12px}
+nav{display:flex;flex-direction:column;gap:4px}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin:12px 0 4px}
+.nav,nav a{font-family:'JetBrains Mono',monospace;font-size:14px;text-align:left;padding:10px 12px;border-radius:3px;border:1px solid transparent;background:none;color:var(--text);text-decoration:none;cursor:pointer;min-height:40px}
+.nav:hover,nav a:hover{background:var(--chip)}
+.nav.active{background:var(--accent);color:#05080d;font-weight:700}
+.nav:focus-visible,nav a:focus-visible,#menu:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+main.wrap{margin-left:240px;max-width:none;padding:8px 40px}
+main.wrap>div,main.wrap>footer{max-width:800px}
+#menu{display:none}
+@media(max-width:800px){
+#side{transform:translateX(-100%);transition:transform .2s}
+body.open #side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+main.wrap{margin-left:0;padding:8px 16px 8px 64px}
+#menu{display:block;position:fixed;top:12px;left:10px;z-index:30;width:44px;height:44px;border-radius:4px;border:1px solid var(--border);background:#070b11;color:var(--accent);font-size:20px;cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){#side{transition:none}}
+</style>
+</head>
+<body>
+
+<button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<aside id="side">
+<div class="brand"><svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="14" fill="#1b2a6b"/><ellipse cx="32" cy="32" rx="15" ry="12" fill="none" stroke="#ffb627" stroke-width="5"/><path d="M32 10V54" stroke="#ffb627" stroke-width="5" stroke-linecap="round"/></svg><div><b>MY_FEED</b><span>SUN 2026-12-20</span></div></div>
+<nav>
+<p class="lbl">// views</p>
+<button id="b-feed" class="nav active">Feed</button>
+<button id="b-stocks" class="nav">Stocks</button>
+<p class="lbl">// feed</p>
+<a href="#teaser" data-t="feed">Brain teaser</a>
+<a href="#people" data-t="feed">What people are saying</a>
+<a href="#materials" data-t="feed">Materials news</a>
+<a href="#learn" data-t="feed">Learn one thing</a>
+<p class="lbl">// stocks</p>
+<a href="#holdings" data-t="stocks">Holdings table</a>
+</nav>
+<p class="foot">Updated daily · Φ</p>
+</aside>
+<main class="wrap">
+<!-- ===================== FEED ===================== -->
+<div id="feed">
+
+<section id="teaser">
+<h2>🧩 Brain teaser <span class="tag">Quant / probability</span></h2>
+<div class="card">
+<p><b>The even-roll die.</b> You roll a fair six-sided die over and over until you roll a 6, then stop. You're told that <i>every</i> roll in the sequence, including the final 6, came up even.</p>
+<p>Given that, what is the expected number of rolls?</p>
+<p class="muted">Classic trading-firm interview question. Most people answer 3. Try to get it before you peek.</p>
+<details><summary>Show answer</summary>
+<p><b>Answer: 1.5 rolls.</b></p>
+<p>Each roll falls into one of three groups:</p>
+<ul>
+<li><b>6</b> (prob 1/6): the run ends, and it counts.</li>
+<li><b>1, 3 or 5</b> (prob 3/6): the run is ruined, because we condition on no odd rolls.</li>
+<li><b>2 or 4</b> (prob 2/6): keep going.</li>
+</ul>
+<p>So the run "ends" (for good or bad) on the first roll that lands in {1, 3, 5, 6}, which happens with probability 4/6 = 2/3 on every roll. The number of rolls N until that happens is geometric with p = 2/3, and which way it ends (6 vs odd) is independent of how long it took. Conditioning on "it ended with a 6" therefore doesn't change the distribution of N:</p>
+<div class="eq">E[N | all even] = 1 / (2/3) = 1.5</div>
+<p>The trap is thinking "only 2, 4, 6 are possible, so it's a 1-in-3 chance each roll, so E = 3." That ignores that long sequences are much more likely to be wiped out by an odd roll, so conditioning heavily favors short sequences.</p>
+<p class="muted">Check: P(N = 1 | all even) = (1/6) / (1/4) = 2/3, where 1/4 = Σ(1/3)^(k−1)(1/6) is the chance a run is all even.</p>
+</details>
+</div>
+</section>
+
+<section id="people">
+<h2>🗣️ What people are talking about</h2>
+<p class="muted">First run, so this covers Dec 17 to Dec 20. Four of your twelve creators had something new.</p>
+
+<div class="card">
+<h3>1. "Let the next model do it": betting on model progress</h3>
+<p>A clear thread this week: builders are starting to plan their work around the assumption that models keep getting much better, fast. That changes what is worth doing by hand today and what is worth putting off.</p>
+<ul>
+<li><b>Boris Cherny</b> named the pattern "<b>Tech Credit</b>", the opposite of tech debt. Engineers increasingly push a feature back by a month or two, betting a smarter model will build it better and faster. His reasoning: model progress is accelerating, human time is getting more expensive in relative terms, and there's a big "product overhang" (capabilities models already have that products don't use yet). So an hour spent shipping what's possible now usually beats an hour grinding on something the next model will solve easily.<sup><a href="https://x.com/bcherny/status/2133385146942529738" target="_blank">[1]</a> <a href="https://agihunt.info/en/p/1a281cc8cfc0d945424edad6b7c" target="_blank">[2]</a></sup></li>
+<li>The skeptical reading in the replies: it's a nice name for engineers becoming unwilling to do work the models can't yet do alone.<sup><a href="https://agihunt.info/en/p/1a281cc8cfc0d945424edad6b7c" target="_blank">[2]</a></sup></li>
+<li><b>Garry Tan</b> took the same assumption further. He treats recursive self-improvement in machines as a given, and moves the question to how humans use those machines to compound their own lives and work.<sup><a href="https://x.com/garrytan/status/2133695534070480973" target="_blank">[3]</a> <a href="https://agihunt.info/en/p/1a286360a0eecbdb9c8f7855251" target="_blank">[4]</a></sup></li>
+<li><b>Greg Isenberg's</b> guest made a practical version of the point: skills still raise output quality even as models improve, and small weekly gains from evals compound.<sup><a href="https://episode.flightcast.com/01MA5JPXNY30DGGXH2CRMVMZT1.mp3" target="_blank">[5]</a></sup></li>
+<li>Where they agree: model progress is the default assumption. Where they differ: Cherny is talking about engineering trade-offs inside a team, while Tan frames it as a societal question about what humans do with the leverage.</li>
+</ul>
+<div class="try"><b>Why it matters / try this:</b> Before you spend an evening hand-tuning a workflow, ask whether the bottleneck is the model or your setup. If it's the model, park it and revisit after the next release. If it's your setup (context, instructions, skills), that work compounds, so do it now.</div>
+</div>
+
+<div class="card">
+<h3>2. Agents as a team, not a chatbot</h3>
+<p>The other theme is about running many agents at once and talking to them while they work, both in Claude Code's new releases and in how solo builders run marketing.</p>
+<ul>
+<li><b>ClaudeDevs:</b> Claude Code on desktop can now answer your messages while it's still working. You can ask how it's going or add a request without interrupting the task.<sup><a href="https://x.com/ClaudeDevs/status/2133656801111679125" target="_blank">[6]</a></sup></li>
+<li>Claude Code's releases this week raised the default subagent concurrency limit from 20 to 64 (32 on machines with 4 GB of memory or less), added opt-in MCP event subscriptions (beta), and added <code>/code-review --stack</code> for reviewing stacked branches.<sup><a href="https://releasebot.io/updates/anthropic/claude-code" target="_blank">[7]</a> <a href="https://code.claude.com/docs/en/changelog" target="_blank">[8]</a></sup></li>
+<li><b>Greg Isenberg</b> with James Dickerson ("the Boring Marketer"): one agent spins up about 20 sub-agents and spies on Meta ads from 11 DTC brands for about six cents. Agents log weekly results into their skills (a "company brain"), and different models win different marketing tasks. They also cover when a group chat of agents beats sub-agents.<sup><a href="https://episode.flightcast.com/01MA5JPXNY30DGGXH2CRMVMZT1.mp3" target="_blank">[5]</a></sup></li>
+<li>Context: on Dec 17, Anthropic released Claude Conjectures, 270 candidate molecular-biology discoveries generated by teams of Claude agents, with up to $100M in grants to test them. It's the large-scale version of the same multi-agent pattern.<sup><a href="https://theindependentai.com/news/2026-12-18/anthropic-launches-claude-conjectures-270-biology" target="_blank">[9]</a></sup></li>
+</ul>
+<div class="try"><b>Why it matters / try this:</b> Next time you have a task with independent parts (research several sources, review several files), ask Claude Code to fan it out to subagents explicitly, then check in mid-task on desktop instead of waiting for it to finish.</div>
+</div>
+
+<h2 style="margin-top:22px">By creator</h2>
+
+<div class="card">
+<h3>Boris Cherny <span class="tag">X</span></h3>
+<ul>
+<li>Coined "Tech Credit": deliberately deferring features a month or two because a future model will build them better.</li>
+<li>Drivers he names: faster model progress, a rising opportunity cost of human time, and a large product overhang.</li>
+<li>His rule of thumb: an hour shipping now usually beats an hour on a problem the next model will solve easily.</li>
+<li>Earlier this month (Dec 9) he wrote a New York Times essay on where AI is heading. It's older than today's window but worth the read if you missed it.<sup><a href="https://theindependentai.com/news/2026-12-10/boris-cherny-nyt-essay-ai-future" target="_blank">[10]</a></sup></li>
+</ul>
+<p class="muted"><a href="https://x.com/bcherny/status/2133385146942529738" target="_blank">Post</a> · Dec 17</p>
+</div>
+
+<div class="card">
+<h3>ClaudeDevs <span class="tag">X</span></h3>
+<ul>
+<li>Claude Code desktop now replies to your messages mid-task without stopping the work. Update the app to get it.</li>
+<li>Releases from the same week: subagent limit up to 64, MCP event subscriptions (beta), a built-in plugin that searches the Claude API docs, <code>/code-review --stack</code>, per-parameter permission rules for MCP tools, and <code>/diff</code> tabs across multiple repos.</li>
+</ul>
+<p class="muted"><a href="https://x.com/ClaudeDevs/status/2133656801111679125" target="_blank">Post</a> · <a href="https://code.claude.com/docs/en/changelog" target="_blank">Changelog</a></p>
+</div>
+
+<div class="card">
+<h3>Garry Tan <span class="tag">X</span></h3>
+<ul>
+<li>Takes machine self-improvement as settled. The open question for him is how people use it to improve their own lives.</li>
+<li>That shifts the conversation from "how capable will models get" to "how do humans compound alongside them".</li>
+</ul>
+<p class="muted"><a href="https://x.com/garrytan/status/2133695534070480973" target="_blank">Post</a> · Dec 18</p>
+</div>
+
+<div class="card">
+<h3>Greg Isenberg <span class="tag">Podcast / YouTube</span></h3>
+<ul>
+<li>"Grok Bot is scary good at marketing" (about 43 min, Dec 18), with James Dickerson.</li>
+<li>Treg gives an agent one key to scraping, SEO, enrichment, ads and social-posting APIs.</li>
+<li>A six-cent ad-spy run across 11 DTC brands' Meta ads, done by about 20 sub-agents.</li>
+<li>Eval loops: weekly results get written back into skills, so small gains add up. They say Sol, Opus and Gemini each lead on different marketing tasks.</li>
+<li><b>Worth the full listen</b> for the "company brain" segment (14:56) and matching models to skills (35:36).</li>
+</ul>
+<p class="muted"><a href="https://episode.flightcast.com/01MA5JPXNY30DGGXH2CRMVMZT1.mp3" target="_blank">Episode audio</a> · <a href="https://podcasts.apple.com/us/podcast/the-startup-ideas-podcast/id1593424985" target="_blank">Show</a></p>
+</div>
+
+<p class="muted"><b>Quiet today:</b> Andrej Karpathy, Andrew Wang, Cat Wu, Thariq, Peter Steinberger, Pieter Levels, Naval, a16z.</p>
+</section>
+
+<section id="materials">
+<h2>🔬 Materials news</h2>
+
+<div class="card">
+<h3>Nanoindentation makes new grains in molybdenum at room temperature</h3>
+<p>A University of Rochester team ran load-controlled nanoindentation on single-crystal Mo of several surface orientations and stopped some tests right after the first pop-in. Beneath the indent they found new, highly misoriented grains: twinning comes first, then dislocations rearrange into high-angle grain boundaries. This is recrystallization at room temperature, where Mo normally needs about 1,000 °C. Letting the load run past the pop-in erased the grains. Atomistic simulations backed up the mechanism. Published in PNAS.</p>
+<p class="muted"><a href="https://www.labmanager.com/nanoindentation-recrystallizes-molybdenum-at-room-temperature-36296" target="_blank">Lab Manager</a> · Technique: nanoindentation (pop-in), microscopy, atomistic simulation</p>
+</div>
+
+<div class="card">
+<h3>Indenting samples straight off a diamond anvil: superhard C60</h3>
+<p>ANU researchers (Heimes, Mozina, Bradby) found a way to nanoindent material recovered from a diamond anvil cell without extracting or polishing it: they split the anvils so the sample stays on the bottom culet. They compressed C60 fullerene to 32 to 50 GPa. Hardness jumped from 8.2 GPa (32 GPa sample) to 56.4 GPa (49 GPa sample), with modulus up to 552 GPa. That's superhard, but consistent with tetrahedral amorphous carbon, not harder than diamond (the anvil itself measured 92.3 GPa). They used Oliver-Pharr analysis, today's lesson below. J. Appl. Phys., Dec 7.</p>
+<p class="muted"><a href="https://pubs.aip.org/aip/jap/article/140/21/215901/3409845/Nanoindentation-on-recovered-diamond-anvil-samples" target="_blank">J. Appl. Phys. 140, 215901</a> · Technique: Oliver-Pharr nanoindentation, Raman spectroscopy</p>
+</div>
+
+<div class="card">
+<h3>Five-million-fold resistance switching in (Pb,Sn)Se thin films</h3>
+<p>Institute of Science Tokyo grew Sn-rich (Pb₁₋ₓSnₓ)Se films (x = 0.58) by reactive solid-phase epitaxy of SnSe/PbSe bilayers, then quenched them. An added Se-flux anneal suppresses metallic Pb precipitates. The films switch reversibly between a conductive 3D rock-salt phase and a resistive 2D layered phase, with a resistance ratio of 4.9 × 10⁶, up from about 10³ in earlier films. About 98% of the film transforms on cooling. Nano Letters.</p>
+<p class="muted"><a href="https://www.brightsurf.com/news/LRDYJOY8/five-million-fold-resistance-switching-in-semiconductor-thin-films.html" target="_blank">BrightSurf</a> · Technique: synchrotron XRD, temperature-dependent resistivity</p>
+</div>
+
+<div class="card">
+<h3>Review: ZrO₂ thin films as an active interface layer</h3>
+<p>A review in Frontiers of Materials Science argues ZrO₂ films in photodetectors and MIS Schottky devices should be treated as an active interfacial layer, not just a high-k insulator. Tuning their defects can cut recombination, stabilize band alignment and extend spectral response. It compares sol-gel spin coating, spray pyrolysis, hydrothermal growth and ALD.</p>
+<p class="muted"><a href="https://www.brightsurf.com/news/1EOMRR5L/beyond-the-high-k-label-zirconium-oxide-thin-films-take-over-the-interface.html" target="_blank">BrightSurf</a> · Review, deposition methods compared</p>
+</div>
+</section>
+
+<section id="learn">
+<h2>📘 Learn one thing: the Oliver-Pharr method</h2>
+<div class="card">
+<p>Nearly every nanoindentation hardness and modulus number you read, including the C60 result above, comes from the Oliver-Pharr method (1992). The problem it solves: at the nanoscale you can't image the indent to measure its area, so you have to get contact area from the load-displacement curve itself.</p>
+<p><b>The key idea:</b> unloading is mostly elastic. Fit the top of the unloading curve to a power law and take its slope at peak load. That slope is the contact stiffness <i>S</i> = dP/dh.</p>
+<p><b>Contact depth.</b> The surface around the indenter sinks in elastically, so the depth actually in contact is less than the maximum depth:</p>
+<div class="eq">h_c = h_max − ε · P_max / S      (ε ≈ 0.75 for a Berkovich tip)</div>
+<p><b>Area, hardness and modulus.</b> For an ideal Berkovich tip A = 24.5 h_c². In practice you calibrate a tip "area function" on fused silica because real tips are blunt. Then:</p>
+<div class="eq">H   = P_max / A
+E_r = (√π / 2β) · S / √A        (β ≈ 1.034 for Berkovich)
+1/E_r = (1 − ν²)/E + (1 − ν_i²)/E_i   (diamond: E_i = 1141 GPa, ν_i = 0.07)</div>
+<p><b>The figure to picture:</b> a load-displacement curve. Loading rises to P_max, then unloading drops steeply and ends at a residual depth h_f. The tangent to the top of the unloading branch gives S, and extending that tangent down to zero load is the basis of the h_c correction.</p>
+<p><b>Where it breaks:</b> it assumes sink-in. Soft, barely work-hardening metals <i>pile up</i> around the tip instead, so the true contact area is larger than the method assumes and H and E come out too high, sometimes by a lot. Thin films on substrates are the other big trap, and that's coming up in a later lesson.</p>
+<div class="try"><b>Why it matters:</b> Once you know where S, h_c and A come from, you can read a nanoindentation paper critically. Check how the area function was calibrated, whether pile-up was checked (AFM of the indent), and how deep they went relative to film thickness.</div>
+<p class="muted">Go deeper: <a href="https://doi.org/10.1557/JMR.1992.1564" target="_blank">Oliver &amp; Pharr, J. Mater. Res. 7, 1564 (1992)</a> · <a href="https://doi.org/10.1557/jmr.2004.19.1.3" target="_blank">their 2004 review of refinements</a></p>
+<p class="muted">Next in this track: the indentation size effect.</p>
+</div>
+</section>
+</div>
+
+<!-- ===================== STOCKS ===================== -->
+<div id="stocks" class="hidden">
+<section id="holdings">
+<h2>📈 Your holdings</h2>
+<p class="muted">Markets were closed Saturday and Sunday. These are the closes from <b>Friday, Dec 18, 2026, 4:00 PM ET</b>, which was also a quadruple-witching day. Prices come from <a href="https://stockanalysis.com" target="_blank">StockAnalysis.com</a> daily history unless noted. This is the first run, so there's no "since last run" change yet.</p>
+<div class="card">
+<p><b>Market:</b> S&amp;P 500 <span class="up">+1.46%</span> to 7,301.33 and Nasdaq <span class="up">+1.92%</span> to 24,888.18, a third straight up day. Mega-cap tech led the gains, while Micron's soft guidance dragged memory stocks.<sup><a href="https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html" target="_blank">[Yahoo]</a></sup></p>
+<table>
+<tr><th>Ticker</th><th>Close</th><th>Day $</th><th>Day %</th></tr>
+<tr><td>WULF</td><td>11.24</td><td class="up">+0.93</td><td class="up">+9.0%</td></tr>
+<tr><td>RIVN</td><td>12.57</td><td class="up">+0.75</td><td class="up">+6.35%</td></tr>
+<tr><td>RIOT</td><td>18.39</td><td class="up">+0.87</td><td class="up">+4.97%</td></tr>
+<tr><td>LRCX</td><td>≈190.49*</td><td class="down">−9.16</td><td class="down">−4.59%</td></tr>
+<tr><td>WDC</td><td>365.10</td><td class="down">−14.93</td><td class="down">−3.93%</td></tr>
+<tr><td>RTX</td><td>201.70</td><td class="up">+5.11</td><td class="up">+2.60%</td></tr>
+<tr><td>NVDA</td><td>141.22</td><td class="up">+3.45</td><td class="up">+2.50%</td></tr>
+<tr><td>RACE</td><td>395.89</td><td class="up">+8.27</td><td class="up">+2.13%</td></tr>
+<tr><td>AMZN</td><td>264.38</td><td class="up">+4.95</td><td class="up">+1.91%</td></tr>
+</table>
+<p class="muted">*I couldn't get a published LRCX close. The −4.59% is from <a href="https://www.tradingkey.com/news/market-movers/262354651-market-movers-lrcx-20261218" target="_blank">TradingKey</a> and the $199.65 prior close is from <a href="https://www.marketbeat.com/instant-alerts/price-lam-research-nasdaq-lrcx-stock-price-down-13-on-analyst-downgrade-2026-12-18/" target="_blank">MarketBeat</a>, so the close shown is implied, not quoted. WULF's close and move are from <a href="https://www.gurufocus.com/news/9264966/terawulf-wulf-up-90-gf-value-640-vs-1124" target="_blank">GuruFocus</a>, with a $10.31 Dec 17 close from <a href="https://data.finzdata.com/stock/wulf" target="_blank">FinzData</a>.</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h3>WULF · TeraWulf <span class="up">+9.0%</span></h3>
+<p>There was no company announcement on Friday itself. The stock bounced from a morning dip (it traded near $10.09, down 2%, early on) to close up 9%, extending a one-week gain of about 21.6%. The backdrop is supportive. TeraWulf priced $5.25B of 10.25% senior secured notes due 2031 to fund its Anthropic-leased Kentucky data campus, with about $19B of expected rent over the lease. It also brought a 168 MW building online at Lake Mariner on Dec 16. GuruFocus reads the move as momentum-driven. <i>My interpretation:</i> the AI-hosting story is outweighing weaker bitcoin (around $45.5K). Confidence: medium.</p>
+<ul>
+<li><a href="https://247wallst.com/investing/2026/12/18/in-this-stressed-market-wed-defend-7-50-says-freedom-capitals-paul-meeks-terawulf-has-tumbled-14-in-a-month-as-it-lands-a-5-25-billion-bond-deal/" target="_blank">$5.25B bond deal; Freedom Capital keeps Buy, cuts target to $15 from $19</a>. The analyst says he'd "defend $7.50" in this market.</li>
+<li><a href="https://www.marketbeat.com/instant-alerts/analyst-terawulf-nasdaq-wulf-stock-gets-price-target-reduction-from-oppenheimer-2026-12-18/" target="_blank">Oppenheimer lowers its price target</a> to $20 and keeps its rating.</li>
+<li><a href="https://www.gurufocus.com/news/9264966/terawulf-wulf-up-90-gf-value-640-vs-1124" target="_blank">WULF up 9.0% to $11.24</a>, with momentum strong but fundamentals ranked weak.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>RIVN · Rivian <span class="up">+6.35%</span></h3>
+<p>No company news or filings. Rivian rode a broad consumer-discretionary rally (XLY up about 2%) and outperformed it, helped by better consumer sentiment (University of Michigan hit a 10-month high). Confidence: medium. This looks like a sector and beta move, not something Rivian-specific.</p>
+<ul>
+<li><a href="https://stockstotrade.com/news/rivian-automotive-inc-rivn-news-2026-12-18/" target="_blank">Rivian rises 6% as consumer stocks rally</a>, with no company catalyst reported.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>RIOT · Riot Platforms <span class="up">+4.97%</span></h3>
+<p>Two straight up days (+4.66% Thursday too). On Thursday, bitcoin rebounded about 7% to above $45K from near three-year lows, a chip-led Nasdaq rally lifted AI-adjacent miners (AMD is a data-center tenant at Riot's Rockdale site), and KeyBanc started coverage at Overweight with a $33 target. Friday added to that even though bitcoin dipped slightly. Confidence: medium.</p>
+<ul>
+<li><a href="https://kalkine.com/news/technology/riot-platforms-nasdaqriot-stock-rises-9-today-as-bitcoin-rebounds-and-chip-led-rally-lifts-miners" target="_blank">RIOT jumps on bitcoin rebound, chip rally and KeyBanc initiation</a> (Dec 17).</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>LRCX · Lam Research <span class="down">−4.59%</span></h3>
+<p>Fell with chip-equipment stocks after Micron (Dec 17) said it would keep first-half capex near $24B, below its earlier plan, and warned of softer NAND demand. Less memory capacity spending is directly bad for Lam. Susquehanna also cut its target to $435 from $475, keeping its positive rating. Quad-witching volume and year-end profit-taking likely added to the drop. Confidence: high on the Micron link.</p>
+<ul>
+<li><a href="https://www.gurufocus.com/news/9264394/lam-research-stocks-fall-242-as-micron-trims-its-firsthalf-capex-plan" target="_blank">Lam falls as Micron trims first-half capex plan</a></li>
+<li><a href="https://www.marketbeat.com/instant-alerts/price-lam-research-nasdaq-lrcx-stock-price-down-13-on-analyst-downgrade-2026-12-18/" target="_blank">Susquehanna cuts target to $435</a></li>
+<li><a href="https://www.tradingkey.com/news/market-movers/262354651-market-movers-lrcx-20261218" target="_blank">Drivers: memory capex, China export controls (about 35% of revenue), quad witching</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>WDC · Western Digital <span class="down">−3.93%</span></h3>
+<p>Dragged down by Micron's outlook. Micron said export controls, data-center financing limits and weak China consumer demand will hit near-term NAND demand harder than DRAM. Storage peers Sandisk and Seagate also fell. This followed big gains of +11.1% and +9.3% on Wednesday and Thursday, so some of it is giving back a sharp run. WDC is still up about 110% year to date. Confidence: high.</p>
+<ul>
+<li><a href="https://247wallst.com/investing/2026/12/18/stanley-druckenmiller-opened-a-new-western-digital-stake-in-the-third-quarter-today-its-sliding-5-on-microns-demand-warning/" target="_blank">WDC slides on Micron's NAND demand warning</a></li>
+<li><a href="https://en.oninvest.com/article/micron-s-lack-of-optimism-dragged-down-the-entire-memory-sector-shares-plummeted" target="_blank">Sandisk, WDC and Seagate fall after Micron forecast</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>RTX · RTX Corp <span class="up">+2.60%</span></h3>
+<p>Raytheon won a $134M Army contract for Patriot radar support in Qatar. On its own that's too small to move a company this size. Tanker attacks lifted energy and defense-adjacent names that day, and the market was up 1.5%. <i>My interpretation:</i> market plus geopolitical tailwind. Confidence: low to medium.</p>
+<ul>
+<li><a href="https://www.gurufocus.com/news/9263728/rtx-unit-wins-134m-army-patriot-radar-support-contract" target="_blank">$134M Patriot radar support contract</a> (Doha, Qatar; runs to May 2029)</li>
+<li><a href="https://www.stocktitan.net/news/RTX/rtx-s-raytheon-awards-gm-defense-contract-for-tomahawk-zkfssvt3gv1y.html" target="_blank">Raytheon picks GM Defense for Tomahawk parts</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>NVDA · NVIDIA <span class="up">+2.50%</span></h3>
+<p>Thursday was the big day: <b>+11.8%</b>, Nvidia's biggest gain since Jensen Huang's Nov 23 reinstatement as CEO, on reports of $17B Anthropic chip-financing talks and a chip-sector rebound. Friday added 2.5% even though it dipped premarket on Micron's guidance. Separately, the board's letter to Congress explained the reinstatement: no obvious successor, and talks with officials about national security. Confidence: high for Thursday, medium for Friday.</p>
+<ul>
+<li><a href="https://qz.com/nvidia-stock-anthropic-chip-talks-huang-gain-121726" target="_blank">Nvidia's biggest gain since Huang's return, on Anthropic chip talks</a></li>
+<li><a href="https://qz.com/nvidia-board-letter-congress-jensen-huang-reinstated-121826" target="_blank">Board tells Congress why it reinstated Huang</a></li>
+<li><a href="https://usnews.com/news/business/articles/2026-12-18/nvidia-shares-some-details-and-faces-more-questions-on-jensen-huangs-reinstatement-as-ceo" target="_blank">More questions on the reinstatement</a> (AP via US News)</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>RACE · Ferrari <span class="up">+2.13%</span></h3>
+<p>On Dec 17, Ferrari finished its third buyback tranche (about €250M) and announced a fourth tranche of up to €250M, running Jan 4 to Mar 25, 2027, as part of a roughly €3.5B program through 2030. Buybacks are supportive but were expected. <i>My interpretation:</i> Friday's move mostly tracked the broad rally. Confidence: low to medium.</p>
+<ul>
+<li><a href="https://www.stocktitan.net/news/RACE/ferrari-n-v-completamento-della-terza-tranche-e-annuncio-della-cv9u0vdgv6bu.html" target="_blank">Third buyback tranche done; fourth tranche of up to €250M announced</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>AMZN · Amazon <span class="up">+1.91%</span></h3>
+<p>Up for a second day after +3.65% on Thursday's tech rebound. No Amazon-specific catalyst. It rose with the mega-cap group that led Friday's S&amp;P gain. In the background: Fortune 500 Bedrock spending rose nearly 7x year over year in Q3, and Amazon launched the open-weight Ergo model at re:Invent. Confidence: medium (sector and market).</p>
+<ul>
+<li><a href="https://www.heygotrade.com/en/news/amazon-amzn-stock-news-december-18-2026/" target="_blank">AMZN up 3.7% Dec 17 on the tech rally</a></li>
+<li><a href="https://247wallst.com/investing/2026/12/18/jim-cramer-says-amazon-stock-is-due-for-a-breakout/" target="_blank">Cramer: Amazon "due for a breakout"</a></li>
+<li><a href="https://www.gurufocus.com/news/9261875/amazon-amzn-stock-rises-as-ceo-sees-aws-reaching-1-trillion-in-revenue" target="_blank">CEO sees AWS reaching $1T in revenue</a></li>
+</ul>
+</div>
+</section>
+<p class="muted"><b>For information only, not financial advice.</b></p>
+</div>
+
+<footer>
+<p><b>About today's sources:</b> BuildPartner isn't connected yet (setup is at buildpartner.ai/install). X and Instagram were covered through web search and aggregator coverage, and YouTube's RSS feeds were blocked, so podcast RSS feeds were used instead. Some posts will have been missed.</p>
+<p><b>Roster note:</b> Cat Wu and Thariq both left Claude Code for OpenAI in November, so their posts will be about OpenAI's products from now on. Andrew Wang's handle still isn't confirmed.</p>
+<p>Generated Dec 20, 2026 · first run (covers Dec 17 to 20)</p>
+</footer>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+function show(t){
+  $('feed').classList.toggle('hidden',t!=='feed');
+  $('stocks').classList.toggle('hidden',t!=='stocks');
+  $('b-feed').classList.toggle('active',t==='feed');
+  $('b-stocks').classList.toggle('active',t==='stocks');
+}
+function close(){document.body.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+$('b-feed').addEventListener('click',()=>{show('feed');scrollTo(0,0);close()});
+$('b-stocks').addEventListener('click',()=>{show('stocks');scrollTo(0,0);close()});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{show(a.dataset.t);close()}));
+$('menu').addEventListener('click',e=>{e.stopPropagation();const o=document.body.classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!$('side').contains(e.target))close()});
+}
+</script>
+</body>
+</html>
