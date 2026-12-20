@@ -75,6 +75,15 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 #menu{display:block;position:fixed;top:12px;left:10px;z-index:30;width:44px;height:44px;border-radius:4px;border:1px solid var(--border);background:#070b11;color:var(--accent);font-size:20px;cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
+
+.thumb{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:3px;border:1px solid var(--border);margin:4px 0 10px;background:var(--chip)}
+.credit{font-size:12px;color:var(--muted);margin:-6px 0 8px}
+.av{width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-right:10px;border:1px solid var(--border);background:var(--chip);object-fit:cover}
+.fig{display:block;width:100%;height:auto;margin:8px 0}
+.dice{display:flex;gap:10px;margin:6px 0 12px}
+.bars{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:6px 10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:13px;margin:6px 0 14px}
+.bars .t{position:relative;height:14px}.bars .t i{position:absolute;top:0;height:14px;border-radius:2px}
+.bars .z{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
 </style>
 </head>
 <body>
@@ -103,6 +112,7 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 <section id="teaser">
 <h2>🧩 Brain teaser <span class="tag">Quant / probability</span></h2>
 <div class="card">
+<div class="dice" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="10" fill="#0b111a" stroke="#ffb627" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="48" r="5.5" fill="#d7e0ea"/></svg><svg width="48" height="48" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="10" fill="#0b111a" stroke="#ffb627" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="16" r="5.5" fill="#d7e0ea"/><circle cx="16" cy="48" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="48" r="5.5" fill="#d7e0ea"/></svg><svg width="48" height="48" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="10" fill="#0b111a" stroke="#ffb627" stroke-width="3"/><circle cx="16" cy="14" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="14" r="5.5" fill="#d7e0ea"/><circle cx="16" cy="32" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="32" r="5.5" fill="#d7e0ea"/><circle cx="16" cy="50" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="50" r="5.5" fill="#d7e0ea"/></svg></div>
 <p><b>The even-roll die.</b> You roll a fair six-sided die over and over until you roll a 6, then stop. You're told that <i>every</i> roll in the sequence, including the final 6, came up even.</p>
 <p>Given that, what is the expected number of rolls?</p>
 <p class="muted">Classic trading-firm interview question. Most people answer 3. Try to get it before you peek.</p>
@@ -154,7 +164,7 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 <h2 style="margin-top:22px">By creator</h2>
 
 <div class="card">
-<h3>Boris Cherny <span class="tag">X</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/bcherny" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'BC',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Boris Cherny <span class="tag">X</span></h3>
 <ul>
 <li>Coined "Tech Credit": deliberately deferring features a month or two because a future model will build them better.</li>
 <li>Drivers he names: faster model progress, a rising opportunity cost of human time, and a large product overhang.</li>
@@ -165,7 +175,7 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 </div>
 
 <div class="card">
-<h3>ClaudeDevs <span class="tag">X</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/ClaudeDevs" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'C',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">ClaudeDevs <span class="tag">X</span></h3>
 <ul>
 <li>Claude Code desktop now replies to your messages mid-task without stopping the work. Update the app to get it.</li>
 <li>Releases from the same week: subagent limit up to 64, MCP event subscriptions (beta), a built-in plugin that searches the Claude API docs, <code>/code-review --stack</code>, per-parameter permission rules for MCP tools, and <code>/diff</code> tabs across multiple repos.</li>
@@ -174,7 +184,7 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 </div>
 
 <div class="card">
-<h3>Garry Tan <span class="tag">X</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/garrytan" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'GT',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Garry Tan <span class="tag">X</span></h3>
 <ul>
 <li>Takes machine self-improvement as settled. The open question for him is how people use it to improve their own lives.</li>
 <li>That shifts the conversation from "how capable will models get" to "how do humans compound alongside them".</li>
@@ -183,7 +193,7 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 </div>
 
 <div class="card">
-<h3>Greg Isenberg <span class="tag">Podcast / YouTube</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/gregisenberg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'GI',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Greg Isenberg <span class="tag">Podcast / YouTube</span></h3>
 <ul>
 <li>"Grok Bot is scary good at marketing" (about 43 min, Dec 18), with James Dickerson.</li>
 <li>Treg gives an agent one key to scraping, SEO, enrichment, ads and social-posting APIs.</li>
@@ -202,24 +212,37 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 
 <div class="card">
 <h3>Nanoindentation makes new grains in molybdenum at room temperature</h3>
+<img class="thumb" src="https://cdn.labmanager.com/assets/image/58207/diamond-nanoindenter-changes-molybdenum-microstructure-m.jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Lab Manager</p>
+
 <p>A University of Rochester team ran load-controlled nanoindentation on single-crystal Mo of several surface orientations and stopped some tests right after the first pop-in. Beneath the indent they found new, highly misoriented grains: twinning comes first, then dislocations rearrange into high-angle grain boundaries. This is recrystallization at room temperature, where Mo normally needs about 1,000 °C. Letting the load run past the pop-in erased the grains. Atomistic simulations backed up the mechanism. Published in PNAS.</p>
 <p class="muted"><a href="https://www.labmanager.com/nanoindentation-recrystallizes-molybdenum-at-room-temperature-36296" target="_blank">Lab Manager</a> · Technique: nanoindentation (pop-in), microscopy, atomistic simulation</p>
 </div>
 
 <div class="card">
 <h3>Indenting samples straight off a diamond anvil: superhard C60</h3>
+<svg class="fig" viewBox="0 0 640 150" role="img" aria-label="Hardness: C60 compressed at 32 GPa 8.2 GPa, at 49 GPa 56.4 GPa, diamond anvil 92.3 GPa">
+<g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<text x="0" y="30">C60 @32 GPa</text><rect x="130" y="18" width="45" height="18" fill="#7a8899"/><text x="182" y="32">8.2</text>
+<text x="0" y="75">C60 @49 GPa</text><rect x="130" y="63" width="306" height="18" fill="#ffb627"/><text x="443" y="77">56.4 superhard</text>
+<text x="0" y="120">diamond anvil</text><rect x="130" y="108" width="500" height="18" fill="#22e07a" opacity=".7"/><text x="520" y="122" fill="#05080d">92.3</text>
+</g></svg><p class="credit">Hardness (GPa) from the paper's Oliver-Pharr analysis. Chart drawn for this feed.</p>
+
 <p>ANU researchers (Heimes, Mozina, Bradby) found a way to nanoindent material recovered from a diamond anvil cell without extracting or polishing it: they split the anvils so the sample stays on the bottom culet. They compressed C60 fullerene to 32 to 50 GPa. Hardness jumped from 8.2 GPa (32 GPa sample) to 56.4 GPa (49 GPa sample), with modulus up to 552 GPa. That's superhard, but consistent with tetrahedral amorphous carbon, not harder than diamond (the anvil itself measured 92.3 GPa). They used Oliver-Pharr analysis, today's lesson below. J. Appl. Phys., Dec 7.</p>
 <p class="muted"><a href="https://pubs.aip.org/aip/jap/article/140/21/215901/3409845/Nanoindentation-on-recovered-diamond-anvil-samples" target="_blank">J. Appl. Phys. 140, 215901</a> · Technique: Oliver-Pharr nanoindentation, Raman spectroscopy</p>
 </div>
 
 <div class="card">
 <h3>Five-million-fold resistance switching in (Pb,Sn)Se thin films</h3>
+<img class="thumb" src="https://www.brightsurf.com/includes/media.php?id=7336701&amp;w=700&amp;fmt=jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Institute of Science Tokyo via BrightSurf</p>
+
 <p>Institute of Science Tokyo grew Sn-rich (Pb₁₋ₓSnₓ)Se films (x = 0.58) by reactive solid-phase epitaxy of SnSe/PbSe bilayers, then quenched them. An added Se-flux anneal suppresses metallic Pb precipitates. The films switch reversibly between a conductive 3D rock-salt phase and a resistive 2D layered phase, with a resistance ratio of 4.9 × 10⁶, up from about 10³ in earlier films. About 98% of the film transforms on cooling. Nano Letters.</p>
 <p class="muted"><a href="https://www.brightsurf.com/news/LRDYJOY8/five-million-fold-resistance-switching-in-semiconductor-thin-films.html" target="_blank">BrightSurf</a> · Technique: synchrotron XRD, temperature-dependent resistivity</p>
 </div>
 
 <div class="card">
 <h3>Review: ZrO₂ thin films as an active interface layer</h3>
+<img class="thumb" src="https://www.brightsurf.com/includes/media.php?id=7336076&amp;w=700&amp;fmt=jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Frontiers of Materials Science via BrightSurf</p>
+
 <p>A review in Frontiers of Materials Science argues ZrO₂ films in photodetectors and MIS Schottky devices should be treated as an active interfacial layer, not just a high-k insulator. Tuning their defects can cut recombination, stabilize band alignment and extend spectral response. It compares sol-gel spin coating, spray pyrolysis, hydrothermal growth and ALD.</p>
 <p class="muted"><a href="https://www.brightsurf.com/news/1EOMRR5L/beyond-the-high-k-label-zirconium-oxide-thin-films-take-over-the-interface.html" target="_blank">BrightSurf</a> · Review, deposition methods compared</p>
 </div>
@@ -228,6 +251,21 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 <section id="learn">
 <h2>📘 Learn one thing: the Oliver-Pharr method</h2>
 <div class="card">
+<svg class="fig" viewBox="0 0 640 300" role="img" aria-label="Load-displacement curve showing loading, unloading, stiffness S at peak, h_f, h_c and h_max">
+<g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea" stroke-linecap="round">
+<line x1="60" y1="260" x2="620" y2="260" stroke="#7a8899"/><line x1="60" y1="260" x2="60" y2="20" stroke="#7a8899"/>
+<text x="560" y="285">depth h</text><text x="6" y="30">load P</text>
+<path d="M60 260 Q300 240 480 50" fill="none" stroke="#ffb627" stroke-width="3"/>
+<path d="M480 50 Q440 200 380 260" fill="none" stroke="#22e07a" stroke-width="3"/>
+<line x1="500" y1="15" x2="405" y2="260" stroke="#d7e0ea" stroke-dasharray="5 5"/>
+<circle cx="480" cy="50" r="5" fill="#ffb627"/><text x="490" y="45">P_max</text>
+<text x="230" y="200" fill="#ffb627">loading</text><text x="455" y="170" fill="#22e07a">unloading</text>
+<text x="505" y="110">slope = S</text>
+<line x1="480" y1="50" x2="480" y2="262" stroke="#7a8899" stroke-dasharray="2 4"/>
+<text x="372" y="278">h_f</text><text x="470" y="278">h_max</text>
+<line x1="430" y1="262" x2="430" y2="248" stroke="#ff4d5e" stroke-width="2"/><text x="418" y="243" fill="#ff4d5e">h_c</text>
+</g></svg><p class="credit">Schematic drawn for this feed. h_c sits between h_f and h_max: h_c = h_max - 0.75 P_max/S.</p>
+
 <p>Nearly every nanoindentation hardness and modulus number you read, including the C60 result above, comes from the Oliver-Pharr method (1992). The problem it solves: at the nanoscale you can't image the indent to measure its area, so you have to get contact area from the load-displacement curve itself.</p>
 <p><b>The key idea:</b> unloading is mostly elastic. Fit the top of the unloading curve to a power law and take its slope at peak load. That slope is the contact stiffness <i>S</i> = dP/dh.</p>
 <p><b>Contact depth.</b> The surface around the indenter sinks in elastically, so the depth actually in contact is less than the maximum depth:</p>
@@ -252,6 +290,7 @@ E_r = (√π / 2β) · S / √A        (β ≈ 1.034 for Berkovich)
 <p class="muted">Markets were closed Saturday and Sunday. These are the closes from <b>Friday, Dec 18, 2026, 4:00 PM ET</b>, which was also a quadruple-witching day. Prices come from <a href="https://stockanalysis.com" target="_blank">StockAnalysis.com</a> daily history unless noted. This is the first run, so there's no "since last run" change yet.</p>
 <div class="card">
 <p><b>Market:</b> S&amp;P 500 <span class="up">+1.46%</span> to 7,301.33 and Nasdaq <span class="up">+1.92%</span> to 24,888.18, a third straight up day. Mega-cap tech led the gains, while Micron's soft guidance dragged memory stocks.<sup><a href="https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html" target="_blank">[Yahoo]</a></sup></p>
+<div class="bars" role="img" aria-label="Day percent change by ticker"><span>WULF</span><span class="t"><span class="z"></span><i style="left:50%;width:45.0%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+9.00%</span><span>RIVN</span><span class="t"><span class="z"></span><i style="left:50%;width:31.75%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+6.35%</span><span>RIOT</span><span class="t"><span class="z"></span><i style="left:50%;width:24.85%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+4.97%</span><span>RTX</span><span class="t"><span class="z"></span><i style="left:50%;width:13.0%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+2.60%</span><span>NVDA</span><span class="t"><span class="z"></span><i style="left:50%;width:12.5%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+2.50%</span><span>RACE</span><span class="t"><span class="z"></span><i style="left:50%;width:10.65%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+2.13%</span><span>AMZN</span><span class="t"><span class="z"></span><i style="left:50%;width:9.55%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+1.91%</span><span>WDC</span><span class="t"><span class="z"></span><i style="left:30.349999999999998%;width:19.650000000000002%;background:#ff4d5e"></i></span><span style="color:#ff4d5e;text-align:right">-3.93%</span><span>LRCX</span><span class="t"><span class="z"></span><i style="left:27.05%;width:22.95%;background:#ff4d5e"></i></span><span style="color:#ff4d5e;text-align:right">-4.59%</span></div>
 <table>
 <tr><th>Ticker</th><th>Close</th><th>Day $</th><th>Day %</th></tr>
 <tr><td>WULF</td><td>11.24</td><td class="up">+0.93</td><td class="up">+9.0%</td></tr>
