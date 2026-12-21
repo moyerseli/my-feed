@@ -84,13 +84,20 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 .bars{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:6px 10px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:13px;margin:6px 0 14px}
 .bars .t{position:relative;height:14px}.bars .t i{position:absolute;top:0;height:14px;border-radius:2px}
 .bars .z{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--muted)}
+
+.sudoku{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,396px);border:2px solid var(--text);margin:10px 0}
+.sudoku input{width:100%;aspect-ratio:1;border:1px solid var(--border);background:var(--card);color:var(--accent);font:700 18px 'JetBrains Mono',monospace;text-align:center;padding:0;border-radius:0}
+.sudoku input.g{color:var(--text);background:#121b27}
+.sudoku input.bt{border-top:2px solid var(--text)}.sudoku input.bl{border-left:2px solid var(--text)}
+.sudoku input.bad{background:#3a1218;color:var(--down)}.sudoku input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.sqbtn{display:inline-block;border:1px solid var(--border)!important;margin-right:6px}
 </style>
 </head>
 <body>
 
 <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
 <aside id="side">
-<div class="brand"><svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="14" fill="#1b2a6b"/><ellipse cx="32" cy="32" rx="15" ry="12" fill="none" stroke="#ffb627" stroke-width="5"/><path d="M32 10V54" stroke="#ffb627" stroke-width="5" stroke-linecap="round"/></svg><div><b>MY_FEED</b><span>SUN 2026-12-20</span></div></div>
+<div class="brand"><svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="14" fill="#1b2a6b"/><ellipse cx="32" cy="32" rx="15" ry="12" fill="none" stroke="#ffb627" stroke-width="5"/><path d="M32 10V54" stroke="#ffb627" stroke-width="5" stroke-linecap="round"/></svg><div><b>MY_FEED</b><span>MON 2026-12-21</span></div></div>
 <nav>
 <p class="lbl">// views</p>
 <button id="b-feed" class="nav active">Feed</button>
@@ -108,344 +115,312 @@ main.wrap{margin-left:0;padding:8px 16px 8px 64px}
 <main class="wrap">
 <!-- ===================== FEED ===================== -->
 <div id="feed">
-
 <section id="teaser">
-<h2>🧩 Brain teaser <span class="tag">Quant / probability</span></h2>
+<h2>🧩 Brain teaser <span class="tag">Sudoku · medium</span></h2>
 <div class="card">
-<div class="dice" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="10" fill="#0b111a" stroke="#ffb627" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="48" r="5.5" fill="#d7e0ea"/></svg><svg width="48" height="48" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="10" fill="#0b111a" stroke="#ffb627" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="16" r="5.5" fill="#d7e0ea"/><circle cx="16" cy="48" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="48" r="5.5" fill="#d7e0ea"/></svg><svg width="48" height="48" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="10" fill="#0b111a" stroke="#ffb627" stroke-width="3"/><circle cx="16" cy="14" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="14" r="5.5" fill="#d7e0ea"/><circle cx="16" cy="32" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="32" r="5.5" fill="#d7e0ea"/><circle cx="16" cy="50" r="5.5" fill="#d7e0ea"/><circle cx="48" cy="50" r="5.5" fill="#d7e0ea"/></svg></div>
-<p><b>The even-roll die.</b> You roll a fair six-sided die over and over until you roll a 6, then stop. You're told that <i>every</i> roll in the sequence, including the final 6, came up even.</p>
-<p>Given that, what is the expected number of rolls?</p>
-<p class="muted">Classic trading-firm interview question. Most people answer 3. Try to get it before you peek.</p>
+<p>Fill the grid so every row, column and 3×3 box has the digits 1 to 9 once. It has exactly one solution, and you can get there with logic alone. No guessing is needed: look for cells with only one possible digit, and for digits with only one possible cell in a row, column or box.</p>
+<div class="sudoku" id="sudoku"><input class="g " value="8" readonly aria-label="row 1 column 1, given 8"><input class="" id="sq1" inputmode="numeric" maxlength="1" aria-label="row 1 column 2"><input class="g " value="3" readonly aria-label="row 1 column 3, given 3"><input class="bl" id="sq3" inputmode="numeric" maxlength="1" aria-label="row 1 column 4"><input class="" id="sq4" inputmode="numeric" maxlength="1" aria-label="row 1 column 5"><input class="" id="sq5" inputmode="numeric" maxlength="1" aria-label="row 1 column 6"><input class="bl" id="sq6" inputmode="numeric" maxlength="1" aria-label="row 1 column 7"><input class="g " value="7" readonly aria-label="row 1 column 8, given 7"><input class="g " value="1" readonly aria-label="row 1 column 9, given 1"><input class="" id="sq9" inputmode="numeric" maxlength="1" aria-label="row 2 column 1"><input class="" id="sq10" inputmode="numeric" maxlength="1" aria-label="row 2 column 2"><input class="" id="sq11" inputmode="numeric" maxlength="1" aria-label="row 2 column 3"><input class="g bl" value="1" readonly aria-label="row 2 column 4, given 1"><input class="g " value="7" readonly aria-label="row 2 column 5, given 7"><input class="" id="sq14" inputmode="numeric" maxlength="1" aria-label="row 2 column 6"><input class="bl" id="sq15" inputmode="numeric" maxlength="1" aria-label="row 2 column 7"><input class="g " value="5" readonly aria-label="row 2 column 8, given 5"><input class="g " value="9" readonly aria-label="row 2 column 9, given 9"><input class="" id="sq18" inputmode="numeric" maxlength="1" aria-label="row 3 column 1"><input class="" id="sq19" inputmode="numeric" maxlength="1" aria-label="row 3 column 2"><input class="" id="sq20" inputmode="numeric" maxlength="1" aria-label="row 3 column 3"><input class="bl" id="sq21" inputmode="numeric" maxlength="1" aria-label="row 3 column 4"><input class="" id="sq22" inputmode="numeric" maxlength="1" aria-label="row 3 column 5"><input class="g " value="3" readonly aria-label="row 3 column 6, given 3"><input class="g bl" value="6" readonly aria-label="row 3 column 7, given 6"><input class="g " value="4" readonly aria-label="row 3 column 8, given 4"><input class="g " value="8" readonly aria-label="row 3 column 9, given 8"><input class="g bt " value="3" readonly aria-label="row 4 column 1, given 3"><input class="bt " id="sq28" inputmode="numeric" maxlength="1" aria-label="row 4 column 2"><input class="bt " id="sq29" inputmode="numeric" maxlength="1" aria-label="row 4 column 3"><input class="g bt bl" value="7" readonly aria-label="row 4 column 4, given 7"><input class="bt " id="sq31" inputmode="numeric" maxlength="1" aria-label="row 4 column 5"><input class="g bt " value="5" readonly aria-label="row 4 column 6, given 5"><input class="g bt bl" value="8" readonly aria-label="row 4 column 7, given 8"><input class="g bt " value="1" readonly aria-label="row 4 column 8, given 1"><input class="bt " id="sq35" inputmode="numeric" maxlength="1" aria-label="row 4 column 9"><input class="" id="sq36" inputmode="numeric" maxlength="1" aria-label="row 5 column 1"><input class="" id="sq37" inputmode="numeric" maxlength="1" aria-label="row 5 column 2"><input class="g " value="6" readonly aria-label="row 5 column 3, given 6"><input class="bl" id="sq39" inputmode="numeric" maxlength="1" aria-label="row 5 column 4"><input class="" id="sq40" inputmode="numeric" maxlength="1" aria-label="row 5 column 5"><input class="" id="sq41" inputmode="numeric" maxlength="1" aria-label="row 5 column 6"><input class="bl" id="sq42" inputmode="numeric" maxlength="1" aria-label="row 5 column 7"><input class="" id="sq43" inputmode="numeric" maxlength="1" aria-label="row 5 column 8"><input class="g " value="5" readonly aria-label="row 5 column 9, given 5"><input class="g " value="5" readonly aria-label="row 6 column 1, given 5"><input class="g " value="7" readonly aria-label="row 6 column 2, given 7"><input class="" id="sq47" inputmode="numeric" maxlength="1" aria-label="row 6 column 3"><input class="g bl" value="8" readonly aria-label="row 6 column 4, given 8"><input class="g " value="3" readonly aria-label="row 6 column 5, given 3"><input class="" id="sq50" inputmode="numeric" maxlength="1" aria-label="row 6 column 6"><input class="bl" id="sq51" inputmode="numeric" maxlength="1" aria-label="row 6 column 7"><input class="" id="sq52" inputmode="numeric" maxlength="1" aria-label="row 6 column 8"><input class="" id="sq53" inputmode="numeric" maxlength="1" aria-label="row 6 column 9"><input class="bt " id="sq54" inputmode="numeric" maxlength="1" aria-label="row 7 column 1"><input class="g bt " value="9" readonly aria-label="row 7 column 2, given 9"><input class="g bt " value="8" readonly aria-label="row 7 column 3, given 8"><input class="bt bl" id="sq57" inputmode="numeric" maxlength="1" aria-label="row 7 column 4"><input class="bt " id="sq58" inputmode="numeric" maxlength="1" aria-label="row 7 column 5"><input class="g bt " value="6" readonly aria-label="row 7 column 6, given 6"><input class="bt bl" id="sq60" inputmode="numeric" maxlength="1" aria-label="row 7 column 7"><input class="bt " id="sq61" inputmode="numeric" maxlength="1" aria-label="row 7 column 8"><input class="bt " id="sq62" inputmode="numeric" maxlength="1" aria-label="row 7 column 9"><input class="" id="sq63" inputmode="numeric" maxlength="1" aria-label="row 8 column 1"><input class="g " value="2" readonly aria-label="row 8 column 2, given 2"><input class="" id="sq65" inputmode="numeric" maxlength="1" aria-label="row 8 column 3"><input class="bl" id="sq66" inputmode="numeric" maxlength="1" aria-label="row 8 column 4"><input class="" id="sq67" inputmode="numeric" maxlength="1" aria-label="row 8 column 5"><input class="" id="sq68" inputmode="numeric" maxlength="1" aria-label="row 8 column 6"><input class="bl" id="sq69" inputmode="numeric" maxlength="1" aria-label="row 8 column 7"><input class="" id="sq70" inputmode="numeric" maxlength="1" aria-label="row 8 column 8"><input class="" id="sq71" inputmode="numeric" maxlength="1" aria-label="row 8 column 9"><input class="g " value="4" readonly aria-label="row 9 column 1, given 4"><input class="" id="sq73" inputmode="numeric" maxlength="1" aria-label="row 9 column 2"><input class="" id="sq74" inputmode="numeric" maxlength="1" aria-label="row 9 column 3"><input class="bl" id="sq75" inputmode="numeric" maxlength="1" aria-label="row 9 column 4"><input class="" id="sq76" inputmode="numeric" maxlength="1" aria-label="row 9 column 5"><input class="" id="sq77" inputmode="numeric" maxlength="1" aria-label="row 9 column 6"><input class="g bl" value="1" readonly aria-label="row 9 column 7, given 1"><input class="g " value="8" readonly aria-label="row 9 column 8, given 8"><input class="" id="sq80" inputmode="numeric" maxlength="1" aria-label="row 9 column 9"></div>
+<p><button id="sq-check" class="nav sqbtn" type="button">Check my grid</button> <button id="sq-clear" class="nav sqbtn" type="button">Clear</button> <span id="sq-msg" class="muted" role="status"></span></p>
 <details><summary>Show answer</summary>
-<p><b>Answer: 1.5 rolls.</b></p>
-<svg class="fig" viewBox="0 0 640 170" role="img" aria-label="Probability tree for each roll"><defs><marker id="ar8245" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8899"/></marker></defs><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<rect x="0" y="62" width="80" height="40" rx="6" fill="#0b111a" stroke="#ffb627"/><text x="14" y="87">roll</text>
-<line x1="80" y1="82" x2="200" y2="30" stroke="#22e07a" stroke-width="2"/><text x="120" y="40" fill="#22e07a">1/6</text><text x="210" y="34" fill="#22e07a">6 → stop, counts ✓</text>
-<line x1="80" y1="82" x2="200" y2="82" stroke="#5ea8ff" stroke-width="2"/><text x="120" y="76" fill="#5ea8ff">2/6</text><text x="210" y="86" fill="#5ea8ff">2 or 4 → roll again ↺</text>
-<line x1="80" y1="82" x2="200" y2="134" stroke="#ff4d5e" stroke-width="2"/><text x="120" y="128" fill="#ff4d5e">3/6</text><text x="210" y="138" fill="#ff4d5e">odd → sequence thrown out ✗</text>
-<text x="0" y="164" fill="#7a8899">The run ends (✓ or ✗) with prob 4/6 each roll → E[N] = 1/(2/3) = 1.5</text></g></svg><p class="credit">Diagram drawn for this feed.</p>
+<svg class="fig" style="max-width:340px" viewBox="0 0 304 304" role="img" aria-label="Completed Sudoku solution grid"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea"><line x1="8" y1="8" x2="296" y2="8" stroke="#d7e0ea" stroke-width="2"/><line x1="8" y1="8" x2="8" y2="296" stroke="#d7e0ea" stroke-width="2"/><line x1="8" y1="40" x2="296" y2="40" stroke="#7a8899" stroke-width="1"/><line x1="40" y1="8" x2="40" y2="296" stroke="#7a8899" stroke-width="1"/><line x1="8" y1="72" x2="296" y2="72" stroke="#7a8899" stroke-width="1"/><line x1="72" y1="8" x2="72" y2="296" stroke="#7a8899" stroke-width="1"/><line x1="8" y1="104" x2="296" y2="104" stroke="#d7e0ea" stroke-width="2"/><line x1="104" y1="8" x2="104" y2="296" stroke="#d7e0ea" stroke-width="2"/><line x1="8" y1="136" x2="296" y2="136" stroke="#7a8899" stroke-width="1"/><line x1="136" y1="8" x2="136" y2="296" stroke="#7a8899" stroke-width="1"/><line x1="8" y1="168" x2="296" y2="168" stroke="#7a8899" stroke-width="1"/><line x1="168" y1="8" x2="168" y2="296" stroke="#7a8899" stroke-width="1"/><line x1="8" y1="200" x2="296" y2="200" stroke="#d7e0ea" stroke-width="2"/><line x1="200" y1="8" x2="200" y2="296" stroke="#d7e0ea" stroke-width="2"/><line x1="8" y1="232" x2="296" y2="232" stroke="#7a8899" stroke-width="1"/><line x1="232" y1="8" x2="232" y2="296" stroke="#7a8899" stroke-width="1"/><line x1="8" y1="264" x2="296" y2="264" stroke="#7a8899" stroke-width="1"/><line x1="264" y1="8" x2="264" y2="296" stroke="#7a8899" stroke-width="1"/><line x1="8" y1="296" x2="296" y2="296" stroke="#d7e0ea" stroke-width="2"/><line x1="296" y1="8" x2="296" y2="296" stroke="#d7e0ea" stroke-width="2"/><text x="24" y="30" text-anchor="middle" fill="#d7e0ea" font-size="15">8</text><text x="56" y="30" text-anchor="middle" fill="#ffb627" font-size="15">5</text><text x="88" y="30" text-anchor="middle" fill="#d7e0ea" font-size="15">3</text><text x="120" y="30" text-anchor="middle" fill="#ffb627" font-size="15">6</text><text x="152" y="30" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="184" y="30" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="216" y="30" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="248" y="30" text-anchor="middle" fill="#d7e0ea" font-size="15">7</text><text x="280" y="30" text-anchor="middle" fill="#d7e0ea" font-size="15">1</text><text x="24" y="62" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="56" y="62" text-anchor="middle" fill="#ffb627" font-size="15">6</text><text x="88" y="62" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="120" y="62" text-anchor="middle" fill="#d7e0ea" font-size="15">1</text><text x="152" y="62" text-anchor="middle" fill="#d7e0ea" font-size="15">7</text><text x="184" y="62" text-anchor="middle" fill="#ffb627" font-size="15">8</text><text x="216" y="62" text-anchor="middle" fill="#ffb627" font-size="15">3</text><text x="248" y="62" text-anchor="middle" fill="#d7e0ea" font-size="15">5</text><text x="280" y="62" text-anchor="middle" fill="#d7e0ea" font-size="15">9</text><text x="24" y="94" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="56" y="94" text-anchor="middle" fill="#ffb627" font-size="15">1</text><text x="88" y="94" text-anchor="middle" fill="#ffb627" font-size="15">7</text><text x="120" y="94" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="152" y="94" text-anchor="middle" fill="#ffb627" font-size="15">5</text><text x="184" y="94" text-anchor="middle" fill="#d7e0ea" font-size="15">3</text><text x="216" y="94" text-anchor="middle" fill="#d7e0ea" font-size="15">6</text><text x="248" y="94" text-anchor="middle" fill="#d7e0ea" font-size="15">4</text><text x="280" y="94" text-anchor="middle" fill="#d7e0ea" font-size="15">8</text><text x="24" y="126" text-anchor="middle" fill="#d7e0ea" font-size="15">3</text><text x="56" y="126" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="88" y="126" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="120" y="126" text-anchor="middle" fill="#d7e0ea" font-size="15">7</text><text x="152" y="126" text-anchor="middle" fill="#ffb627" font-size="15">6</text><text x="184" y="126" text-anchor="middle" fill="#d7e0ea" font-size="15">5</text><text x="216" y="126" text-anchor="middle" fill="#d7e0ea" font-size="15">8</text><text x="248" y="126" text-anchor="middle" fill="#d7e0ea" font-size="15">1</text><text x="280" y="126" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="24" y="158" text-anchor="middle" fill="#ffb627" font-size="15">1</text><text x="56" y="158" text-anchor="middle" fill="#ffb627" font-size="15">8</text><text x="88" y="158" text-anchor="middle" fill="#d7e0ea" font-size="15">6</text><text x="120" y="158" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="152" y="158" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="184" y="158" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="216" y="158" text-anchor="middle" fill="#ffb627" font-size="15">7</text><text x="248" y="158" text-anchor="middle" fill="#ffb627" font-size="15">3</text><text x="280" y="158" text-anchor="middle" fill="#d7e0ea" font-size="15">5</text><text x="24" y="190" text-anchor="middle" fill="#d7e0ea" font-size="15">5</text><text x="56" y="190" text-anchor="middle" fill="#d7e0ea" font-size="15">7</text><text x="88" y="190" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="120" y="190" text-anchor="middle" fill="#d7e0ea" font-size="15">8</text><text x="152" y="190" text-anchor="middle" fill="#d7e0ea" font-size="15">3</text><text x="184" y="190" text-anchor="middle" fill="#ffb627" font-size="15">1</text><text x="216" y="190" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="248" y="190" text-anchor="middle" fill="#ffb627" font-size="15">6</text><text x="280" y="190" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="24" y="222" text-anchor="middle" fill="#ffb627" font-size="15">7</text><text x="56" y="222" text-anchor="middle" fill="#d7e0ea" font-size="15">9</text><text x="88" y="222" text-anchor="middle" fill="#d7e0ea" font-size="15">8</text><text x="120" y="222" text-anchor="middle" fill="#ffb627" font-size="15">5</text><text x="152" y="222" text-anchor="middle" fill="#ffb627" font-size="15">1</text><text x="184" y="222" text-anchor="middle" fill="#d7e0ea" font-size="15">6</text><text x="216" y="222" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="248" y="222" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="280" y="222" text-anchor="middle" fill="#ffb627" font-size="15">3</text><text x="24" y="254" text-anchor="middle" fill="#ffb627" font-size="15">6</text><text x="56" y="254" text-anchor="middle" fill="#d7e0ea" font-size="15">2</text><text x="88" y="254" text-anchor="middle" fill="#ffb627" font-size="15">1</text><text x="120" y="254" text-anchor="middle" fill="#ffb627" font-size="15">3</text><text x="152" y="254" text-anchor="middle" fill="#ffb627" font-size="15">8</text><text x="184" y="254" text-anchor="middle" fill="#ffb627" font-size="15">4</text><text x="216" y="254" text-anchor="middle" fill="#ffb627" font-size="15">5</text><text x="248" y="254" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="280" y="254" text-anchor="middle" fill="#ffb627" font-size="15">7</text><text x="24" y="286" text-anchor="middle" fill="#d7e0ea" font-size="15">4</text><text x="56" y="286" text-anchor="middle" fill="#ffb627" font-size="15">3</text><text x="88" y="286" text-anchor="middle" fill="#ffb627" font-size="15">5</text><text x="120" y="286" text-anchor="middle" fill="#ffb627" font-size="15">9</text><text x="152" y="286" text-anchor="middle" fill="#ffb627" font-size="15">2</text><text x="184" y="286" text-anchor="middle" fill="#ffb627" font-size="15">7</text><text x="216" y="286" text-anchor="middle" fill="#d7e0ea" font-size="15">1</text><text x="248" y="286" text-anchor="middle" fill="#d7e0ea" font-size="15">8</text><text x="280" y="286" text-anchor="middle" fill="#ffb627" font-size="15">6</text></g></svg><p class="credit">Solution: givens in white, the digits you fill in amber. Drawn for this feed.</p>
 
-<p>Each roll falls into one of three groups:</p>
-<ul>
-<li><b>6</b> (prob 1/6): the run ends, and it counts.</li>
-<li><b>1, 3 or 5</b> (prob 3/6): the run is ruined, because we condition on no odd rolls.</li>
-<li><b>2 or 4</b> (prob 2/6): keep going.</li>
-</ul>
-<p>So the run "ends" (for good or bad) on the first roll that lands in {1, 3, 5, 6}, which happens with probability 4/6 = 2/3 on every roll. The number of rolls N until that happens is geometric with p = 2/3, and which way it ends (6 vs odd) is independent of how long it took. Conditioning on "it ended with a 6" therefore doesn't change the distribution of N:</p>
-<div class="eq">E[N | all even] = 1 / (2/3) = 1.5</div>
-<p>The trap is thinking "only 2, 4, 6 are possible, so it's a 1-in-3 chance each roll, so E = 3." That ignores that long sequences are much more likely to be wiped out by an odd roll, so conditioning heavily favors short sequences.</p>
-<p class="muted">Check: P(N = 1 | all even) = (1/6) / (1/4) = 2/3, where 1/4 = Σ(1/3)^(k−1)(1/6) is the chance a run is all even.</p>
+<p><b>How to start:</b> Row 3 already has 3, 6, 4 and 8, and column 9 has 1, 9, 8 and 5. Combine row, column and box constraints and some cells drop to one option right away. Then keep alternating between the two singles rules. Every remaining cell falls to those two techniques, which is what makes this medium rather than hard.</p>
 </details>
 </div>
 </section>
 
 <section id="people">
 <h2>🗣️ What people are talking about</h2>
-<p class="muted">First run, so this covers Dec 17 to Dec 20. Four of your twelve creators had something new.</p>
+<p class="muted">Covers Dec 20 to 21. It was a weekend, so it was quiet: 2 of your 12 creators had something new, plus 2 posts from Pieter Levels that the last run missed.</p>
 
 <div class="card">
-<h3>1. "Let the next model do it": betting on model progress</h3>
-<svg class="fig" viewBox="0 0 640 230" role="img" aria-label="Tech debt versus tech credit"><defs><marker id="ar9055" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8899"/></marker></defs><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<text x="0" y="20" fill="#ffb627">Tech debt</text><text x="0" y="38" fill="#7a8899">ship a shortcut now, pay extra later</text>
-<rect x="0" y="50" width="150" height="22" fill="#22e07a" opacity=".8"/><text x="8" y="66" fill="#05080d">ship fast</text>
-<rect x="160" y="50" width="300" height="22" fill="#ff4d5e" opacity=".8"/><text x="168" y="66" fill="#05080d">cleanup costs more later</text>
-<text x="0" y="118" fill="#ffb627">Tech credit</text><text x="0" y="136" fill="#7a8899">wait for a smarter model, pay less later</text>
-<rect x="0" y="148" width="380" height="22" fill="none" stroke="#7a8899" stroke-dasharray="4 4"/><text x="8" y="164" fill="#7a8899">by hand today: many hours</text>
-<rect x="0" y="182" width="90" height="22" fill="#22e07a" opacity=".8"/><text x="98" y="198">next model, 1 to 2 months out: much less work</text>
-<text x="470" y="66" fill="#7a8899">→ cost grows</text><text x="390" y="164" fill="#7a8899">← cost shrinks</text></g></svg><p class="credit">Diagram drawn for this feed: tech debt borrows against the future, while tech credit bets the future makes the work cheaper.</p>
+<h3>1. How the Claude Code team actually works now</h3>
+<svg class="fig" viewBox="0 0 640 260" role="img" aria-label="Workflow before and after, as Boris Cherny describes it"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<text x="0" y="18" fill="#7a8899">Before: you drive every step</text>
+<g font-size="12">
+<rect x="0" y="28" width="110" height="30" rx="4" fill="#0b111a" stroke="#5ea8ff"/><text x="10" y="48" fill="#5ea8ff">you plan</text>
+<rect x="125" y="28" width="110" height="30" rx="4" fill="#0b111a" stroke="#5ea8ff"/><text x="135" y="48" fill="#5ea8ff">you prompt</text>
+<rect x="250" y="28" width="110" height="30" rx="4" fill="#0b111a" stroke="#5ea8ff"/><text x="260" y="48" fill="#5ea8ff">you fix 10%</text>
+<rect x="375" y="28" width="110" height="30" rx="4" fill="#0b111a" stroke="#5ea8ff"/><text x="385" y="48" fill="#5ea8ff">you review</text>
+<rect x="500" y="28" width="110" height="30" rx="4" fill="#0b111a" stroke="#5ea8ff"/><text x="510" y="48" fill="#5ea8ff">you merge</text>
+</g>
+<text x="0" y="98" fill="#ffb627">Now, as Cherny describes it</text>
+<g font-size="12">
+<rect x="0" y="110" width="150" height="44" rx="4" fill="#0b111a" stroke="#5ea8ff"/><text x="10" y="128" fill="#5ea8ff">you, by voice:</text><text x="10" y="145" fill="#5ea8ff">"keep it healthy"</text>
+<rect x="175" y="110" width="120" height="44" rx="4" fill="#0b111a" stroke="#ffb627" stroke-width="2"/><text x="185" y="128" fill="#ffb627">Claude plans</text><text x="185" y="145" fill="#ffb627">+ fans out</text>
+<rect x="320" y="104" width="140" height="22" rx="3" fill="#0b111a" stroke="#22e07a"/><text x="328" y="119">Claude builds</text>
+<rect x="320" y="130" width="140" height="22" rx="3" fill="#0b111a" stroke="#22e07a"/><text x="328" y="145">Claudes review</text>
+<rect x="320" y="156" width="140" height="22" rx="3" fill="#0b111a" stroke="#22e07a"/><text x="328" y="171">security + privacy</text>
+<rect x="485" y="118" width="130" height="44" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="495" y="136" fill="#22e07a">auto-merged</text><text x="495" y="153" fill="#7a8899">no human gate</text>
+<path d="M150 132H175M295 132H320M460 140H485" stroke="#7a8899" stroke-width="2"/>
+</g>
+<text x="0" y="205" fill="#7a8899">Still human: deciding what to build next.</text>
+<text x="0" y="225" fill="#7a8899">Automated: code review and merge. On the way: maintenance, optimization.</text>
+<text x="0" y="250" fill="#7a8899">His estimate: 1 engineer now ≈ 10 to 100 engineers of a couple of years ago.</text></g></svg><p class="credit">Diagram drawn for this feed.</p>
 
-<p>A clear thread this week: builders are starting to plan their work around the assumption that models keep getting much better, fast. That changes what is worth doing by hand today and what is worth putting off.</p>
+<p>Boris Cherny, who created Claude Code, spent about 2.5 hours on Lex Fridman's podcast with Katelyn Lesse, who leads Claude platform engineering. It's the most detailed look yet at how the people building Claude use it day to day.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse/" target="_blank" rel="noopener">[1]</a></sup></p>
 <ul>
-<li><b>Boris Cherny</b> named the pattern "<b>Tech Credit</b>", the opposite of tech debt. Engineers increasingly push a feature back by a month or two, betting a smarter model will build it better and faster. His reasoning: model progress is accelerating, human time is getting more expensive in relative terms, and there's a big "product overhang" (capabilities models already have that products don't use yet). So an hour spent shipping what's possible now usually beats an hour grinding on something the next model will solve easily.<sup><a href="https://x.com/bcherny/status/2133385146942529738" target="_blank">[1]</a> <a href="https://agihunt.info/en/p/1a281cc8cfc0d945424edad6b7c" target="_blank">[2]</a></sup></li>
-<li>The skeptical reading in the replies: it's a nice name for engineers becoming unwilling to do work the models can't yet do alone.<sup><a href="https://agihunt.info/en/p/1a281cc8cfc0d945424edad6b7c" target="_blank">[2]</a></sup></li>
-<li><b>Garry Tan</b> took the same assumption further. He treats recursive self-improvement in machines as a given, and moves the question to how humans use those machines to compound their own lives and work.<sup><a href="https://x.com/garrytan/status/2133695534070480973" target="_blank">[3]</a> <a href="https://agihunt.info/en/p/1a286360a0eecbdb9c8f7855251" target="_blank">[4]</a></sup></li>
-<li><b>Greg Isenberg's</b> guest made a practical version of the point: skills still raise output quality even as models improve, and small weekly gains from evals compound.<sup><a href="https://episode.flightcast.com/01MA5JPXNY30DGGXH2CRMVMZT1.mp3" target="_blank">[5]</a></sup></li>
-<li>Where they agree: model progress is the default assumption. Where they differ: Cherny is talking about engineering trade-offs inside a team, while Tan frames it as a societal question about what humans do with the leverage.</li>
+<li><b>Claude writes all of Claude Code, and has for about a year.</b> The team waited to say so until they could account for the last ~10%. Cherny used to hand-tune that 10% in an IDE, then decided Claude's code was as good as his and stopped.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></li>
+<li><b>How he works:</b> about 90% of his coding happens in Claude Code Projects on desktop, where Claude hands work to other Claudes. About 10% comes from tagging Claude in Slack. He mostly talks to it with voice mode.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></li>
+<li><b>Prompts got broader, not more detailed.</b> He's moved from "fix this test" to goals like "keep the code base healthy," and he no longer writes detailed plans or uses plan mode, because Claude plans on its own.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></li>
+<li><b>10x to 100x:</b> he estimates one Anthropic engineer now does the work of 10 to 100 engineers from a couple of years ago. Code review and merging are fully automated, and maintenance is getting there. Deciding what to build is still human.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></li>
+<li><b>More agents isn't automatically better.</b> A one-line fix needs one agent, while a parallel job like a COBOL-to-Java migration benefits from many. Most multi-agent gains come from more tokens and separate context windows, and the payoff is often speed, not quality. He expects hand-written subagent files ("front-end engineer," "Git expert") to fade, because Claude should set up the agents it needs on the spot.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></li>
+<li><b>Lesse's angle:</b> give tokens jobs, such as a grader agent, an advisor agent, or a "dreaming" agent that consolidates memories. Her team got better results on the same token budget. Her own time has shifted from coding to judgment calls and coordination.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></li>
 </ul>
-<div class="try"><b>Why it matters / try this:</b> Before you spend an evening hand-tuning a workflow, ask whether the bottleneck is the model or your setup. If it's the model, park it and revisit after the next release. If it's your setup (context, instructions, skills), that work compounds, so do it now.</div>
+<div class="try"><b>Why it matters / try this:</b> Next time, give Claude a goal and a definition of done instead of a step-by-step plan, and let it choose whether to fan out. Save multiple agents for work that really splits into independent parts.</div>
 </div>
 
 <div class="card">
-<h3>2. Agents as a team, not a chatbot</h3>
-<svg class="fig" viewBox="0 0 640 240" role="img" aria-label="Main agent fanning work out to subagents"><defs><marker id="ar9288" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8899"/></marker></defs><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<rect x="0" y="88" width="90" height="44" rx="6" fill="#0b111a" stroke="#5ea8ff"/><text x="28" y="115">you</text>
-<line x1="90" y1="100" x2="150" y2="100" stroke="#5ea8ff" stroke-width="2"/><text x="0" y="76" font-size="11" fill="#5ea8ff">you can ask mid-task</text>
-<line x1="150" y1="122" x2="90" y2="122" stroke="#5ea8ff" stroke-width="2"/><text x="0" y="150" font-size="11" fill="#5ea8ff">and get a status reply</text>
-<rect x="150" y="80" width="100" height="60" rx="6" fill="#0b111a" stroke="#ffb627" stroke-width="2"/><text x="160" y="106" fill="#ffb627">main</text><text x="160" y="124" fill="#ffb627">agent</text>
-<rect x="360" y="20" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="369" y="42" font-size="11">sub 1</text><line x1="250" y1="110" x2="360" y2="37" stroke="#7a8899" stroke-width="1"/><rect x="428" y="20" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="437" y="42" font-size="11">sub 2</text><line x1="250" y1="110" x2="428" y2="37" stroke="#7a8899" stroke-width="1"/><rect x="496" y="20" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="505" y="42" font-size="11">sub 3</text><line x1="250" y1="110" x2="496" y2="37" stroke="#7a8899" stroke-width="1"/><rect x="564" y="20" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="573" y="42" font-size="11">sub 4</text><line x1="250" y1="110" x2="564" y2="37" stroke="#7a8899" stroke-width="1"/><rect x="360" y="72" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="369" y="94" font-size="11">sub 5</text><line x1="250" y1="110" x2="360" y2="89" stroke="#7a8899" stroke-width="1"/><rect x="428" y="72" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="437" y="94" font-size="11">sub 6</text><line x1="250" y1="110" x2="428" y2="89" stroke="#7a8899" stroke-width="1"/><rect x="496" y="72" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="505" y="94" font-size="11">sub 7</text><line x1="250" y1="110" x2="496" y2="89" stroke="#7a8899" stroke-width="1"/><rect x="564" y="72" width="56" height="34" rx="4" fill="#0b111a" stroke="#22e07a"/><text x="573" y="94" font-size="11">sub 8</text><line x1="250" y1="110" x2="564" y2="89" stroke="#7a8899" stroke-width="1"/>
-<text x="360" y="200" fill="#7a8899">… up to 64 subagents at once</text><text x="360" y="218" fill="#7a8899">(was 20; 32 on ≤4 GB machines)</text></g></svg><p class="credit">Diagram drawn for this feed: one main agent splits a job across subagents while you keep chatting with it.</p>
+<h3>2. Anthropic's pretraining block, and Karpathy's deleted post</h3>
+<svg class="fig" viewBox="0 0 640 250" role="img" aria-label="What the pretraining block covers and how replies split"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<text x="0" y="18" fill="#ffb627">Next Opus model, for everyone outside Anthropic</text>
+<g font-size="12">
+<text x="0" y="44">blocked topics:</text>
+<rect x="110" y="30" width="108" height="22" rx="3" fill="none" stroke="#ff4d5e"/><text x="116" y="45" fill="#ff4d5e">pretrain data</text>
+<rect x="222" y="30" width="86" height="22" rx="3" fill="none" stroke="#ff4d5e"/><text x="230" y="45" fill="#ff4d5e">tokenizers</text>
+<rect x="314" y="30" width="104" height="22" rx="3" fill="none" stroke="#ff4d5e"/><text x="322" y="45" fill="#ff4d5e">architectures</text>
+<rect x="424" y="30" width="86" height="22" rx="3" fill="none" stroke="#ff4d5e"/><text x="432" y="45" fill="#ff4d5e">optimizers</text>
+<rect x="516" y="30" width="70" height="22" rx="3" fill="none" stroke="#ff4d5e"/><text x="524" y="45" fill="#ff4d5e">scaling</text>
+<text x="0" y="86">your request →</text><text x="128" y="86" fill="#ff4d5e">blocked</text><text x="196" y="86">→ answered by an older Claude (apps; opt-in on API)</text>
+<text x="0" y="114">Anthropic's internal research models →</text><text x="322" y="114" fill="#22e07a">no limits</text>
+</g>
+<text x="0" y="154" fill="#7a8899">Public replies counted by Tejas Kumar (374 total, to scale)</text>
+<rect x="0" y="166" width="467" height="20" fill="#ff4d5e"/><text x="8" y="181" fill="#05080d">291 against</text>
+<rect x="0" y="194" width="13" height="20" fill="#22e07a"/><text x="21" y="209">8 in favor</text>
+<rect x="0" y="222" width="120" height="20" fill="#7a8899"/><text x="128" y="237">75 other or neutral</text></g></svg><p class="credit">Diagram drawn for this feed from Anthropic's post as reported by Implicator. "Other or neutral" is the remainder of the 374.</p>
 
-<p>The other theme is about running many agents at once and talking to them while they work, both in Claude Code's new releases and in how solo builders run marketing.</p>
+<p>The weekend's loudest story. On Dec 18, Anthropic co-founder Sam McCandlish said the next Opus model will refuse to help anyone outside Anthropic with LLM pretraining research. On Sunday, people noticed that Karpathy had quietly deleted his May post announcing he'd joined Anthropic.<sup><a href="https://www.implicator.ai/developers-declaude-anthropic-ai-research-block/" target="_blank" rel="noopener">[3]</a></sup><sup><a href="https://officechai.com/ai/andrej-karpathy-has-deleted-his-post-where-hed-announced-he-was-joining-anthropic/" target="_blank" rel="noopener">[4]</a></sup></p>
 <ul>
-<li><b>ClaudeDevs:</b> Claude Code on desktop can now answer your messages while it's still working. You can ask how it's going or add a request without interrupting the task.<sup><a href="https://x.com/ClaudeDevs/status/2133656801111679125" target="_blank">[6]</a></sup></li>
-<li>Claude Code's releases this week raised the default subagent concurrency limit from 20 to 64 (32 on machines with 4 GB of memory or less), added opt-in MCP event subscriptions (beta), and added <code>/code-review --stack</code> for reviewing stacked branches.<sup><a href="https://releasebot.io/updates/anthropic/claude-code" target="_blank">[7]</a> <a href="https://code.claude.com/docs/en/changelog" target="_blank">[8]</a></sup></li>
-<li><b>Greg Isenberg</b> with James Dickerson ("the Boring Marketer"): one agent spins up about 20 sub-agents and spies on Meta ads from 11 DTC brands for about six cents. Agents log weekly results into their skills (a "company brain"), and different models win different marketing tasks. They also cover when a group chat of agents beats sub-agents.<sup><a href="https://episode.flightcast.com/01MA5JPXNY30DGGXH2CRMVMZT1.mp3" target="_blank">[5]</a></sup></li>
-<li>Context: on Dec 17, Anthropic released Claude Conjectures, 270 candidate molecular-biology discoveries generated by teams of Claude agents, with up to $100M in grants to test them. It's the large-scale version of the same multi-agent pattern.<sup><a href="https://theindependentai.com/news/2026-12-18/anthropic-launches-claude-conjectures-270-biology" target="_blank">[9]</a></sup></li>
+<li><b>What's blocked:</b> pretraining data, tokenizers, architectures, optimizers and scaling research, at every model size and for all users. Blocked requests fall back to an older Claude model in Anthropic's apps, and API developers can opt in to that fallback. Anthropic's internal research models have no such limits.<sup><a href="https://www.implicator.ai/developers-declaude-anthropic-ai-research-block/" target="_blank" rel="noopener">[3]</a></sup><sup><a href="https://unusualwhales.com/news/anthropic-declaude-boycott-claude-pretraining-research-block-2026-12-20" target="_blank" rel="noopener">[5]</a></sup></li>
+<li><b>Anthropic's reasoning:</b> AI can now find "compute multipliers," algorithm tricks that cut the chips needed to train a model, within hours, and shared ideas can't be taken back. McCandlish named three risks: dangerous models spreading, an uncontrollable intelligence explosion, and authoritarian states closing the gap. He said up front that the policy is "expected to be unpopular" and that "some legitimate research will be blocked."<sup><a href="https://unusualwhales.com/news/anthropic-declaude-boycott-claude-pretraining-research-block-2026-12-20" target="_blank" rel="noopener">[5]</a></sup><sup><a href="https://www.implicator.ai/developers-declaude-anthropic-ai-research-block/" target="_blank" rel="noopener">[3]</a></sup></li>
+<li><b>The backlash:</b> Yann LeCun's "Time to declaude" became the #DeClaude hashtag for cancelling subscriptions. A "MIT + NO CLAUDE" license passed 13,000 GitHub stars by Sunday evening, and critics included Nvidia, Elon Musk, Sarah Guo and Hugging Face's founders. In one count of 374 public replies, 291 were against the policy and 8 were for it.<sup><a href="https://www.implicator.ai/developers-declaude-anthropic-ai-research-block/" target="_blank" rel="noopener">[3]</a></sup></li>
+<li><b>Karpathy:</b> best known for open teaching work like nanoGPT, llm.c and his videos, so critics pointed to the clash with the new policy. He hasn't explained the deletion or said he's left. Nathan Lambert defended him, noting he doesn't set policy. OfficeChai cautions that it's too early to read the deletion as a resignation.<sup><a href="https://officechai.com/ai/andrej-karpathy-has-deleted-his-post-where-hed-announced-he-was-joining-anthropic/" target="_blank" rel="noopener">[4]</a></sup></li>
 </ul>
-<div class="try"><b>Why it matters / try this:</b> Next time you have a task with independent parts (research several sources, review several files), ask Claude Code to fan it out to subagents explicitly, then check in mid-task on desktop instead of waiting for it to finish.</div>
+<div class="try"><b>Why it matters / try this:</b> Ordinary coding, data work and materials research aren't covered. But if you ever ask Claude about how models are trained, expect a refusal or an older model to answer. Treat that as a policy limit, not a bug in your prompt.</div>
+</div>
+
+<div class="card">
+<h3>3. Guardrails for agent teams: rules versus checks</h3>
+<svg class="fig" viewBox="0 0 640 200" role="img" aria-label="Auto mode catch rate versus humans, and rules versus checks"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<text x="0" y="18" fill="#7a8899">Dangerous command caught, out of 100 (to scale)</text>
+<text x="0" y="48">paid testers</text><rect x="130" y="34" width="64" height="20" fill="#ff4d5e"/><text x="202" y="49">14%</text>
+<text x="0" y="80">auto mode</text><rect x="130" y="66" width="409" height="20" fill="#22e07a"/><text x="547" y="81">89%</text>
+<line x1="130" y1="28" x2="130" y2="92" stroke="#7a8899"/>
+<g font-size="12">
+<rect x="0" y="118" width="300" height="70" rx="4" fill="#0b111a" stroke="#7a8899" stroke-dasharray="4 4"/><text x="12" y="140" fill="#7a8899">CLAUDE.md / AGENTS.md rule</text><text x="12" y="160">= a suggestion</text><text x="12" y="178" fill="#7a8899">followed early, drifts by turn 20</text>
+<rect x="330" y="118" width="300" height="70" rx="4" fill="#0b111a" stroke="#22e07a" stroke-width="2"/><text x="342" y="140" fill="#22e07a">hook / CI / deny rule</text><text x="342" y="160">= a check</text><text x="342" y="178" fill="#7a8899">runs every time, can block "done"</text>
+</g></g></svg><p class="credit">Diagram drawn for this feed. The 14% and 89% figures are from a test of 1,053 paid testers, as summarized by AGI Hunt.</p>
+
+<p>A thread running under Cherny's and Lesse's interview: once agents work for hours on their own, what keeps them safe and honest? Lesse called trust and guardrails for big agent teams among the most important open problems.<sup><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">[2]</a></sup></p>
+<ul>
+<li><b>Auto mode:</b> a second model reviews each command before it runs and blocks dangerous ones, like an unexpected force push. After 3 blocks in a row, it hands off to a human. In a test with 1,053 paid testers shown a clearly dangerous command, only 14% caught it, while auto mode blocked 89%. Deny rules separately stop hard-to-undo actions such as reading secrets, deleting uncommitted work, merging or deploying.<sup><a href="https://agihunt.info/en/p/1a2916b89d3ca896c3cb4cab171" target="_blank" rel="noopener">[6]</a></sup></li>
+<li><b>Rules aren't checks:</b> a post making the rounds argues that a rule in CLAUDE.md or AGENTS.md is only a suggestion. The agent follows it early on, but twenty turns later it may report "done" with a test still failing. Anything that must always hold belongs in hooks and CI.<sup><a href="https://agihunt.info/en/p/1a29376336fc2f2578cb52d599c" target="_blank" rel="noopener">[7]</a></sup></li>
+</ul>
+<div class="try"><b>Why it matters / try this:</b> Take your most important "always do X" instruction and turn it into a hook or a test that runs automatically, such as running tests before a task can be marked done. Keep CLAUDE.md for context and style.</div>
 </div>
 
 <h2 style="margin-top:22px">By creator</h2>
 
 <div class="card">
-<h3><img class="av" src="https://unavatar.io/x/bcherny" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'BC',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Boris Cherny <span class="tag">X</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/bcherny" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'BC',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Boris Cherny <span class="tag">Podcast / YouTube</span></h3>
+<img class="thumb" src="https://i.ytimg.com/vi/Ghu6Od2nCuA/hqdefault.jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: YouTube (Lex Fridman Podcast #507)</p>
+
 <ul>
-<li>Coined "Tech Credit": deliberately deferring features a month or two because a future model will build them better.</li>
-<li>Drivers he names: faster model progress, a rising opportunity cost of human time, and a large product overhang.</li>
-<li>His rule of thumb: an hour shipping now usually beats an hour on a problem the next model will solve easily.</li>
-<li>Earlier this month (Dec 9) he wrote a New York Times essay on where AI is heading. It's older than today's window but worth the read if you missed it.<sup><a href="https://theindependentai.com/news/2026-12-10/boris-cherny-nyt-essay-ai-future" target="_blank">[10]</a></sup></li>
+<li>Lex Fridman Podcast #507 (about 2.5 h, posted Dec 20), with Katelyn Lesse.</li>
+<li>Claude has written 100% of Claude Code for about a year. He estimates 10x to 100x productivity per engineer.</li>
+<li>His setup: desktop Projects with Claude handing work to other Claudes, voice mode, broad goals, no plan mode.</li>
+<li>Multi-agent work pays off for parallel jobs and mostly buys speed. Custom subagent files are on their way out.</li>
+<li><b>Worth the full watch</b> for "Strategies of working with Claude" (25:00) and "10x to 100x" (35:46). "Harness engineering" (2:09:40) is a good follow-up.</li>
 </ul>
-<p class="muted"><a href="https://x.com/bcherny/status/2133385146942529738" target="_blank">Post</a> · Dec 17</p>
+<p class="muted"><a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA" target="_blank" rel="noopener">Watch</a> · <a href="https://lexfridman.com/boris-cherny-katelyn-lesse/" target="_blank" rel="noopener">Episode page</a> · <a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript" target="_blank" rel="noopener">Transcript</a></p>
 </div>
 
 <div class="card">
-<h3><img class="av" src="https://unavatar.io/x/ClaudeDevs" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'C',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">ClaudeDevs <span class="tag">X</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/karpathy" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'AK',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Andrej Karpathy <span class="tag">X</span></h3>
 <ul>
-<li>Claude Code desktop now replies to your messages mid-task without stopping the work. Update the app to get it.</li>
-<li>Releases from the same week: subagent limit up to 64, MCP event subscriptions (beta), a built-in plugin that searches the Claude API docs, <code>/code-review --stack</code>, per-parameter permission rules for MCP tools, and <code>/diff</code> tabs across multiple repos.</li>
+<li>Deleted his May 19 post announcing he'd joined Anthropic. It was noticed and reported on Dec 21.</li>
+<li>No explanation yet, and no sign he has left. In July he called similar rumors "weird misinformation."</li>
+<li>The deletion lands in the middle of the backlash over Anthropic's pretraining block. Critics see a clash with his open-source teaching work.</li>
 </ul>
-<p class="muted"><a href="https://x.com/ClaudeDevs/status/2133656801111679125" target="_blank">Post</a> · <a href="https://code.claude.com/docs/en/changelog" target="_blank">Changelog</a></p>
+<p class="muted"><a href="https://officechai.com/ai/andrej-karpathy-has-deleted-his-post-where-hed-announced-he-was-joining-anthropic/" target="_blank" rel="noopener">OfficeChai report</a> · Dec 21</p>
 </div>
 
 <div class="card">
-<h3><img class="av" src="https://unavatar.io/x/garrytan" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'GT',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Garry Tan <span class="tag">X</span></h3>
+<h3><img class="av" src="https://unavatar.io/x/levelsio" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'PL',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Pieter Levels <span class="tag">Blog / X</span></h3>
+<p class="muted">Two posts from Dec 17 and 19 that the last run missed.</p>
 <ul>
-<li>Takes machine self-improvement as settled. The open question for him is how people use it to improve their own lives.</li>
-<li>That shifts the conversation from "how capable will models get" to "how do humans compound alongside them".</li>
+<li><b>"I asked Fable 5.2 and Astra 6.3 when Europe will turn around":</b> he says both models, at max effort in clean sessions, answered that even perfect policy would take about 10 years, that Europe isn't following that policy, and that on its current path the answer is "never." He reports only his own summary of their answers, not transcripts. The post got about 365K views.</li>
+<li><b>China versus Japan:</b> he finds China easier to visit because people are more direct, and says many foreigners in Japan feel welcome but lonely. It isn't about AI.</li>
 </ul>
-<p class="muted"><a href="https://x.com/garrytan/status/2133695534070480973" target="_blank">Post</a> · Dec 18</p>
+<p class="muted"><a href="https://levels.io/ai-says-europe-never-turns-around" target="_blank" rel="noopener">Europe post</a> · <a href="https://levels.io/china-nicer-visit-than-japan" target="_blank" rel="noopener">China post</a></p>
 </div>
 
-<div class="card">
-<h3><img class="av" src="https://unavatar.io/x/gregisenberg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'GI',style:'display:inline-grid;place-items:center;font-size:13px;color:#ffb627'}))">Greg Isenberg <span class="tag">Podcast / YouTube</span></h3>
-<ul>
-<li>"Grok Bot is scary good at marketing" (about 43 min, Dec 18), with James Dickerson.</li>
-<li>Treg gives an agent one key to scraping, SEO, enrichment, ads and social-posting APIs.</li>
-<li>A six-cent ad-spy run across 11 DTC brands' Meta ads, done by about 20 sub-agents.</li>
-<li>Eval loops: weekly results get written back into skills, so small gains add up. They say Sol, Opus and Gemini each lead on different marketing tasks.</li>
-<li><b>Worth the full listen</b> for the "company brain" segment (14:56) and matching models to skills (35:36).</li>
-</ul>
-<p class="muted"><a href="https://episode.flightcast.com/01MA5JPXNY30DGGXH2CRMVMZT1.mp3" target="_blank">Episode audio</a> · <a href="https://podcasts.apple.com/us/podcast/the-startup-ideas-podcast/id1593424985" target="_blank">Show</a></p>
-</div>
-
-<p class="muted"><b>Quiet today:</b> Andrej Karpathy, Andrew Wang, Cat Wu, Thariq, Peter Steinberger, Pieter Levels, Naval, a16z.</p>
+<p class="muted"><b>Quiet today:</b> Andrew Wang, Cat Wu, Thariq, ClaudeDevs (no new Claude Code release since v2.1.353 on Dec 18), Peter Steinberger, Greg Isenberg (no new podcast episode), Garry Tan, Naval, a16z.</p>
 </section>
 
 <section id="materials">
 <h2>🔬 Materials news</h2>
+<p class="muted">The weekend brought little new, so these are recent items from the past two weeks that haven't appeared here before.</p>
 
 <div class="card">
-<h3>Nanoindentation makes new grains in molybdenum at room temperature</h3>
-<svg class="fig" viewBox="0 0 640 200" role="img" aria-label="Stages of nanoindentation-induced recrystallization in molybdenum"><defs><marker id="ar1454" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8899"/></marker></defs><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<g><rect x="0" y="40" width="130" height="90" fill="#121b27" stroke="#7a8899"/><path d="M45 10h40L65 60z" fill="#ffb627"/><text x="0" y="150">1. indent</text><text x="0" y="166" fill="#7a8899" font-size="11">single crystal</text></g>
-<g><rect x="165" y="40" width="130" height="90" fill="#121b27" stroke="#7a8899"/><path d="M210 18h40L230 70z" fill="#ffb627"/><path d="M200 75l20 30M260 75l-20 30" stroke="#5ea8ff" stroke-width="3"/><text x="165" y="150">2. pop-in → twins</text><text x="165" y="166" fill="#7a8899" font-size="11">sudden burst, stop here</text></g>
-<g><rect x="330" y="40" width="130" height="90" fill="#121b27" stroke="#7a8899"/><path d="M375 18h40L395 70z" fill="#ffb627"/><path d="M360 75l18 22l22-8l16 20M378 97l-6 25M400 89l12 30" stroke="#22e07a" stroke-width="2.5" fill="none"/><text x="330" y="150" fill="#22e07a">3. new grains</text><text x="330" y="166" fill="#7a8899" font-size="11">at room temp</text></g>
-<g><rect x="495" y="40" width="130" height="90" fill="#121b27" stroke="#7a8899"/><path d="M540 18h40L560 95z" fill="#ffb627"/><text x="495" y="150" fill="#ff4d5e">keep loading</text><text x="495" y="166" fill="#7a8899" font-size="11">grains get erased</text></g>
-<line x1="132" y1="85" x2="162" y2="85" stroke="#7a8899" stroke-width="2"/><line x1="297" y1="85" x2="327" y2="85" stroke="#7a8899" stroke-width="2"/><text x="470" y="30" fill="#7a8899" font-size="11">or →</text>
-<text x="0" y="192" fill="#7a8899" font-size="11">Normally Mo needs about 1,000 °C to recrystallize.</text></g></svg><p class="credit">Diagram drawn for this feed, simplified from the study description.</p>
+<h3>Squeezing a freestanding oxide film without a substrate</h3>
+<svg class="fig" viewBox="0 0 640 250" role="img" aria-label="Freestanding SrIrO3 membrane in a diamond anvil cell, and pressure each structure stays insulating"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<g font-size="12">
+<rect x="0" y="30" width="200" height="16" fill="#8d99ae"/><text x="6" y="42" fill="#05080d">BaTiO₃ (protects)</text>
+<rect x="0" y="46" width="200" height="14" fill="#ffb627"/><text x="6" y="57" fill="#05080d">SrIrO₃ film</text>
+<rect x="0" y="60" width="200" height="16" fill="#8d99ae"/><text x="6" y="72" fill="#05080d">BaTiO₃ (protects)</text>
+<path d="M100 2v22M100 106v-24" stroke="#5ea8ff" stroke-width="3"/><text x="110" y="16" fill="#5ea8ff">pressure (diamond anvil cell)</text><text x="110" y="100" fill="#5ea8ff">no substrate in the way</text>
+</g>
+<text x="0" y="140" fill="#7a8899">Stays insulating up to (GPa, to scale, 0 to 16.5)</text>
+<text x="0" y="170">3D film</text><rect x="150" y="157" width="70" height="18" fill="#ff4d5e"/><text x="228" y="171">2.5 → insulator, metal at higher P</text>
+<text x="0" y="200">1 unit cell</text><rect x="150" y="187" width="139" height="18" fill="#ffb627"/><text x="297" y="201">~5</text>
+<text x="0" y="230">superlattice</text><rect x="150" y="217" width="318" height="18" fill="#22e07a"/><text x="476" y="231">11.4</text></g></svg><p class="credit">Diagram drawn for this feed. Layer thicknesses are schematic; the 3D bar marks where that film turns insulating.</p>
 
-<img class="thumb" src="https://cdn.labmanager.com/assets/image/58207/diamond-nanoindenter-changes-molybdenum-microstructure-m.jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Lab Manager</p>
+<img class="thumb" src="https://www.brightsurf.com/includes/media.php?id=7336781&amp;w=700&amp;fmt=jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Hefei Institutes of Physical Science via BrightSurf</p>
 
-<p>A University of Rochester team ran load-controlled nanoindentation on single-crystal Mo of several surface orientations and stopped some tests right after the first pop-in. Beneath the indent they found new, highly misoriented grains: twinning comes first, then dislocations rearrange into high-angle grain boundaries. This is recrystallization at room temperature, where Mo normally needs about 1,000 °C. Letting the load run past the pop-in erased the grains. Atomistic simulations backed up the mechanism. Published in PNAS.</p>
-<p class="muted"><a href="https://www.labmanager.com/nanoindentation-recrystallizes-molybdenum-at-room-temperature-36296" target="_blank">Lab Manager</a> · Technique: nanoindentation (pop-in), microscopy, atomistic simulation</p>
+<p>A substrate limits how hard you can press on a thin film, and a bare film cracks. A Hefei team (Chinese Academy of Sciences) sandwiched SrIrO₃ between two elastic BaTiO₃ layers, dissolved a sacrificial layer to free the membrane, and loaded it into a diamond anvil cell with electrodes. 3D films went from semimetal to insulator near 2.5 GPa and turned metallic at higher pressure (measured to 16.5 GPa). A single unit-cell layer stayed insulating to about 5 GPa, and SrIrO₃/SrTiO₃ superlattices to 11.4 GPa. Matching the ~9 GPa transition with substrate strain alone would need more strain than film growth normally reaches. Science China Physics, Mechanics &amp; Astronomy. Dec 13.</p>
+<p class="muted"><a href="https://www.brightsurf.com/news/L3R6VQE8/high-pressure-tuning-of-electrical-transport-in-freestanding-oxide-films.html" target="_blank" rel="noopener">BrightSurf</a> · Technique: membrane transfer, diamond anvil cell, electrical transport</p>
 </div>
 
 <div class="card">
-<h3>Indenting samples straight off a diamond anvil: superhard C60</h3>
-<svg class="fig" viewBox="0 0 640 150" role="img" aria-label="Hardness: C60 compressed at 32 GPa 8.2 GPa, at 49 GPa 56.4 GPa, diamond anvil 92.3 GPa">
-<g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<text x="0" y="30">C60 @32 GPa</text><rect x="130" y="18" width="45" height="18" fill="#7a8899"/><text x="182" y="32">8.2</text>
-<text x="0" y="75">C60 @49 GPa</text><rect x="130" y="63" width="306" height="18" fill="#ffb627"/><text x="443" y="77">56.4 superhard</text>
-<text x="0" y="120">diamond anvil</text><rect x="130" y="108" width="500" height="18" fill="#22e07a" opacity=".7"/><text x="520" y="122" fill="#05080d">92.3</text>
-</g></svg><p class="credit">Hardness (GPa) from the paper's Oliver-Pharr analysis. Chart drawn for this feed.</p>
+<h3>Wafer-scale BiOI films with near-perfect (001) alignment, from water</h3>
+<svg class="fig" viewBox="0 0 640 200" role="img" aria-label="BiOI layers random versus aligned"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<line x1="20" y1="40" x2="70" y2="16" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="57" y1="50" x2="107" y2="40" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="94" y1="60" x2="144" y2="64" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="131" y1="70" x2="181" y2="46" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="48" y1="80" x2="98" y2="70" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="85" y1="90" x2="135" y2="94" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="122" y1="100" x2="172" y2="76" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="39" y1="110" x2="89" y2="100" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><line x1="76" y1="120" x2="126" y2="124" stroke="#7a8899" stroke-width="5" stroke-linecap="round"/><text x="10" y="150" fill="#7a8899">random orientation</text><text x="10" y="168" fill="#7a8899" font-size="11">more defects, less stable</text>
+<path d="M230 80h100" stroke="#ffb627" stroke-width="2"/><text x="226" y="70" fill="#ffb627" font-size="11">tune halide ions</text><text x="232" y="100" fill="#ffb627" font-size="11">in water bath</text>
+<line x1="360" y1="36" x2="560" y2="36" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="48" x2="560" y2="48" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="60" x2="560" y2="60" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="72" x2="560" y2="72" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="84" x2="560" y2="84" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="96" x2="560" y2="96" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="108" x2="560" y2="108" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><line x1="360" y1="120" x2="560" y2="120" stroke="#22e07a" stroke-width="5" stroke-linecap="round"/><text x="360" y="150" fill="#22e07a">(001) aligned, 10 cm wafer</text><text x="360" y="168" fill="#7a8899" font-size="11">photodetector light:dark ≈ 100,000 : 1</text></g></svg><p class="credit">Schematic drawn for this feed. Lines stand for 2D BiOI layers, not real atom positions.</p>
 
-<p>ANU researchers (Heimes, Mozina, Bradby) found a way to nanoindent material recovered from a diamond anvil cell without extracting or polishing it: they split the anvils so the sample stays on the bottom culet. They compressed C60 fullerene to 32 to 50 GPa. Hardness jumped from 8.2 GPa (32 GPa sample) to 56.4 GPa (49 GPa sample), with modulus up to 552 GPa. That's superhard, but consistent with tetrahedral amorphous carbon, not harder than diamond (the anvil itself measured 92.3 GPa). They used Oliver-Pharr analysis, today's lesson below. J. Appl. Phys., Dec 7.</p>
-<p class="muted"><a href="https://pubs.aip.org/aip/jap/article/140/21/215901/3409845/Nanoindentation-on-recovered-diamond-anvil-samples" target="_blank">J. Appl. Phys. 140, 215901</a> · Technique: Oliver-Pharr nanoindentation, Raman spectroscopy</p>
+<img class="thumb" src="https://www.brightsurf.com/includes/media.php?id=7336238&amp;w=700&amp;fmt=jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: RMIT University via BrightSurf</p>
+
+<p>RMIT researchers grew bismuth oxyiodide films aligned almost perfectly along (001) across 10 cm wafers using water-based chemistry, with no high-temperature vacuum step. The key knob is halide-ion concentration, which controls how the 2D layers stack. Aligned films beat randomly oriented ones as photodetectors, with fewer electronic defects, better stability, low noise and a light-to-dark ratio near 100,000:1. Advanced Materials. Dec 9.</p>
+<p class="muted"><a href="https://www.brightsurf.com/news/12DQO0Y1/scientists-align-crystals-to-unlock-a-new-generation-of-semiconductors.html" target="_blank" rel="noopener">BrightSurf</a> · Technique: solution growth, texture analysis, photodetector testing</p>
 </div>
 
 <div class="card">
-<h3>Five-million-fold resistance switching in (Pb,Sn)Se thin films</h3>
-<svg class="fig" viewBox="0 0 640 260" role="img" aria-label="Rock-salt to layered phase switch and resistance ratio"><defs><marker id="ar8632" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8899"/></marker></defs><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<circle cx="40" cy="40" r="6" fill="#5ea8ff"/><circle cx="40" cy="62" r="6" fill="#22e07a"/><circle cx="40" cy="84" r="6" fill="#5ea8ff"/><circle cx="40" cy="106" r="6" fill="#22e07a"/><circle cx="62" cy="40" r="6" fill="#22e07a"/><circle cx="62" cy="62" r="6" fill="#5ea8ff"/><circle cx="62" cy="84" r="6" fill="#22e07a"/><circle cx="62" cy="106" r="6" fill="#5ea8ff"/><circle cx="84" cy="40" r="6" fill="#5ea8ff"/><circle cx="84" cy="62" r="6" fill="#22e07a"/><circle cx="84" cy="84" r="6" fill="#5ea8ff"/><circle cx="84" cy="106" r="6" fill="#22e07a"/><circle cx="106" cy="40" r="6" fill="#22e07a"/><circle cx="106" cy="62" r="6" fill="#5ea8ff"/><circle cx="106" cy="84" r="6" fill="#22e07a"/><circle cx="106" cy="106" r="6" fill="#5ea8ff"/><circle cx="128" cy="40" r="6" fill="#5ea8ff"/><circle cx="128" cy="62" r="6" fill="#22e07a"/><circle cx="128" cy="84" r="6" fill="#5ea8ff"/><circle cx="128" cy="106" r="6" fill="#22e07a"/><text x="20" y="150" fill="#22e07a">3D rock-salt</text><text x="20" y="168" fill="#7a8899" font-size="11">low resistance (conducts)</text>
-<circle cx="420" cy="34" r="6" fill="#5ea8ff"/><circle cx="420" cy="64" r="6" fill="#5ea8ff"/><circle cx="420" cy="94" r="6" fill="#5ea8ff"/><circle cx="420" cy="124" r="6" fill="#5ea8ff"/><circle cx="440" cy="34" r="6" fill="#22e07a"/><circle cx="440" cy="64" r="6" fill="#22e07a"/><circle cx="440" cy="94" r="6" fill="#22e07a"/><circle cx="440" cy="124" r="6" fill="#22e07a"/><circle cx="460" cy="34" r="6" fill="#5ea8ff"/><circle cx="460" cy="64" r="6" fill="#5ea8ff"/><circle cx="460" cy="94" r="6" fill="#5ea8ff"/><circle cx="460" cy="124" r="6" fill="#5ea8ff"/><circle cx="480" cy="34" r="6" fill="#22e07a"/><circle cx="480" cy="64" r="6" fill="#22e07a"/><circle cx="480" cy="94" r="6" fill="#22e07a"/><circle cx="480" cy="124" r="6" fill="#22e07a"/><circle cx="500" cy="34" r="6" fill="#5ea8ff"/><circle cx="500" cy="64" r="6" fill="#5ea8ff"/><circle cx="500" cy="94" r="6" fill="#5ea8ff"/><circle cx="500" cy="124" r="6" fill="#5ea8ff"/><circle cx="520" cy="34" r="6" fill="#22e07a"/><circle cx="520" cy="64" r="6" fill="#22e07a"/><circle cx="520" cy="94" r="6" fill="#22e07a"/><circle cx="520" cy="124" r="6" fill="#22e07a"/><circle cx="540" cy="34" r="6" fill="#5ea8ff"/><circle cx="540" cy="64" r="6" fill="#5ea8ff"/><circle cx="540" cy="94" r="6" fill="#5ea8ff"/><circle cx="540" cy="124" r="6" fill="#5ea8ff"/><circle cx="560" cy="34" r="6" fill="#22e07a"/><circle cx="560" cy="64" r="6" fill="#22e07a"/><circle cx="560" cy="94" r="6" fill="#22e07a"/><circle cx="560" cy="124" r="6" fill="#22e07a"/><circle cx="580" cy="34" r="6" fill="#5ea8ff"/><circle cx="580" cy="64" r="6" fill="#5ea8ff"/><circle cx="580" cy="94" r="6" fill="#5ea8ff"/><circle cx="580" cy="124" r="6" fill="#5ea8ff"/><line x1="410" y1="49" x2="590" y2="49" stroke="#7a8899" stroke-dasharray="3 3"/><line x1="410" y1="79" x2="590" y2="79" stroke="#7a8899" stroke-dasharray="3 3"/><line x1="410" y1="109" x2="590" y2="109" stroke="#7a8899" stroke-dasharray="3 3"/><text x="410" y="150" fill="#ff4d5e">2D layered</text><text x="410" y="168" fill="#7a8899" font-size="11">high resistance (blocks)</text>
-<path d="M170 70h200" stroke="#ffb627" stroke-width="2"/><path d="M370 90h-200" stroke="#ffb627" stroke-width="2"/><text x="215" y="62" fill="#ffb627" font-size="11">on cooling</text><text x="240" y="108" fill="#ffb627" font-size="11">heating</text>
-<text x="20" y="205">on/off ratio</text><rect x="130" y="194" width="220" height="14" fill="#7a8899"/><text x="358" y="206" fill="#7a8899">~10³ before</text>
-<rect x="130" y="218" width="490" height="14" fill="#ffb627"/><text x="20" y="230">(log scale)</text><text x="470" y="250" fill="#ffb627">4.9 × 10⁶ now</text></g></svg><p class="credit">Diagram drawn for this feed. The two phases are schematic, not true crystal structures.</p>
+<h3>A sub-nanometer interlayer nearly triples heat flow across Si/diamond</h3>
+<svg class="fig" viewBox="0 0 640 190" role="img" aria-label="Si/diamond interlayer thinning and conductance gain"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<text x="0" y="18" fill="#7a8899">Amorphous Si interlayer thickness (nm, to scale)</text>
+<text x="0" y="48">as bonded</text><rect x="120" y="34" width="420" height="20" fill="#ff4d5e"/><text x="548" y="49">4.88</text>
+<text x="0" y="78">annealed</text><rect x="120" y="64" width="84" height="20" fill="#22e07a"/><text x="212" y="79">0.98</text>
+<text x="0" y="118" fill="#7a8899">Interfacial thermal conductance (relative, to scale)</text>
+<text x="0" y="148">as bonded</text><rect x="120" y="134" width="145" height="20" fill="#7a8899"/><text x="273" y="149">1×</text>
+<text x="0" y="178">annealed</text><rect x="120" y="164" width="420" height="20" fill="#ffb627"/><text x="548" y="179">2.9×</text></g></svg><p class="credit">Diagram drawn for this feed.</p>
 
-<img class="thumb" src="https://www.brightsurf.com/includes/media.php?id=7336701&amp;w=700&amp;fmt=jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Institute of Science Tokyo via BrightSurf</p>
-
-<p>Institute of Science Tokyo grew Sn-rich (Pb₁₋ₓSnₓ)Se films (x = 0.58) by reactive solid-phase epitaxy of SnSe/PbSe bilayers, then quenched them. An added Se-flux anneal suppresses metallic Pb precipitates. The films switch reversibly between a conductive 3D rock-salt phase and a resistive 2D layered phase, with a resistance ratio of 4.9 × 10⁶, up from about 10³ in earlier films. About 98% of the film transforms on cooling. Nano Letters.</p>
-<p class="muted"><a href="https://www.brightsurf.com/news/LRDYJOY8/five-million-fold-resistance-switching-in-semiconductor-thin-films.html" target="_blank">BrightSurf</a> · Technique: synchrotron XRD, temperature-dependent resistivity</p>
+<p>Bonded silicon-on-diamond is attractive for cooling hot electronics, but the bonding interface blocks heat. Annealing thinned the amorphous Si interlayer from 4.88 nm to 0.98 nm and raised interfacial thermal conductance 2.9-fold. The team tracked the interlayer's structure and bonding with spatially resolved EELS in the TEM (plasmon, core-loss and vibrational), showing the thin layer "bridges" phonons between the two crystals. arXiv preprint, not yet peer reviewed.</p>
+<p class="muted"><a href="https://arxiv.org/abs/2612.19670" target="_blank" rel="noopener">arXiv:2612.19670</a> · Technique: TEM-EELS (including vibrational EELS), thermal conductance measurement</p>
 </div>
 
 <div class="card">
-<h3>Review: ZrO₂ thin films as an active interface layer</h3>
-<svg class="fig" viewBox="0 0 640 190" role="img" aria-label="Metal / ZrO2 / semiconductor stack"><defs><marker id="ar1233" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a8899"/></marker></defs><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
-<rect x="0" y="20" width="360" height="30" fill="#8d99ae"/><text x="10" y="40" fill="#05080d">metal contact</text>
-<rect x="0" y="50" width="360" height="26" fill="#ffb627"/><text x="10" y="68" fill="#05080d">ZrO₂ film (a few nm)</text>
-<rect x="0" y="76" width="360" height="70" fill="#1e3a5f"/><text x="10" y="116">semiconductor (e.g. Si)</text>
-<path d="M200 4l-14 40M240 4l-10 40" stroke="#5ea8ff" stroke-width="2"/><text x="250" y="14" fill="#5ea8ff" font-size="11">light</text>
-<text x="380" y="40" fill="#7a8899">Old view: just an insulator</text>
-<text x="380" y="64" fill="#ffb627">New view: active layer that</text>
-<text x="392" y="84">· cuts recombination</text><text x="392" y="102">· steadies band alignment</text><text x="392" y="120">· widens spectral range</text>
-<text x="380" y="150" fill="#7a8899">tuned through its defects</text></g></svg><p class="credit">Diagram drawn for this feed: an MIS photodetector stack.</p>
+<h3>Electric-field crystallization gives HZO films uniform switching</h3>
+<svg class="fig" viewBox="0 0 640 230" role="img" aria-label="Random versus textured HZO grains"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<rect x="0" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="6.0" y1="30.0" x2="34.0" y2="30.0" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="45" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="56.6" y1="18.8" x2="73.4" y2="41.2" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="90" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="113.9" y1="16.5" x2="106.1" y2="43.5" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="135" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="168.1" y1="25.0" x2="141.9" y2="35.0" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="0" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="8.1" y1="62.6" x2="31.9" y2="77.4" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="45" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="63.8" y1="56.1" x2="66.2" y2="83.9" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="90" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="120.4" y1="60.6" x2="99.6" y2="79.4" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="135" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="141.3" y1="67.3" x2="168.7" y2="72.7" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="0" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="13.9" y1="97.4" x2="26.1" y2="122.6" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="45" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="71.4" y1="97.5" x2="58.6" y2="122.5" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="90" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="123.8" y1="107.6" x2="96.2" y2="112.4" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><rect x="135" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="144.8" y1="100.5" x2="165.2" y2="119.5" stroke="#ff4d5e" stroke-width="3" stroke-linecap="round"/><text x="0" y="160" fill="#ff4d5e">random texture</text><text x="0" y="178" fill="#7a8899" font-size="11">grains switch at different fields</text>
+<rect x="330" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="336.0" y1="30.0" x2="364.0" y2="30.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="375" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="381.0" y1="30.0" x2="409.0" y2="30.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="420" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="426.0" y1="30.0" x2="454.0" y2="30.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="465" y="12" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="471.0" y1="30.0" x2="499.0" y2="30.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="330" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="336.0" y1="70.0" x2="364.0" y2="70.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="375" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="381.0" y1="70.0" x2="409.0" y2="70.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="420" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="426.0" y1="70.0" x2="454.0" y2="70.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="465" y="52" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="471.0" y1="70.0" x2="499.0" y2="70.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="330" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="336.0" y1="110.0" x2="364.0" y2="110.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="375" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="381.0" y1="110.0" x2="409.0" y2="110.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="420" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="426.0" y1="110.0" x2="454.0" y2="110.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><rect x="465" y="92" width="42" height="38" fill="#121b27" stroke="#7a8899"/><line x1="471.0" y1="110.0" x2="499.0" y2="110.0" stroke="#22e07a" stroke-width="3" stroke-linecap="round"/><text x="330" y="160" fill="#22e07a">strong texture (E-field crystallized)</text><text x="330" y="178" fill="#7a8899" font-size="11">higher polarization,</text><text x="330" y="194" fill="#7a8899" font-size="11">narrower coercive-field spread</text>
+<text x="0" y="214" fill="#7a8899" font-size="11">Lines show each grain's polar axis. Texture confirmed two ways: STEM and synchrotron XRD.</text></g></svg><p class="credit">Schematic drawn for this feed, not real grain shapes.</p>
 
-<img class="thumb" src="https://www.brightsurf.com/includes/media.php?id=7336076&amp;w=700&amp;fmt=jpg" alt="" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="credit">Image: Frontiers of Materials Science via BrightSurf</p>
-
-<p>A review in Frontiers of Materials Science argues ZrO₂ films in photodetectors and MIS Schottky devices should be treated as an active interfacial layer, not just a high-k insulator. Tuning their defects can cut recombination, stabilize band alignment and extend spectral response. It compares sol-gel spin coating, spray pyrolysis, hydrothermal growth and ALD.</p>
-<p class="muted"><a href="https://www.brightsurf.com/news/1EOMRR5L/beyond-the-high-k-label-zirconium-oxide-thin-films-take-over-the-interface.html" target="_blank">BrightSurf</a> · Review, deposition methods compared</p>
+<p>Hf₀.₅Zr₀.₅O₂ (HZO) is the leading CMOS-compatible ferroelectric thin film, but random grain orientation makes switching uneven from device to device. Crystallizing the film under an electric field gave strongly textured films with higher remanent polarization and a narrower spread of coercive fields. STEM and synchrotron XRD independently confirmed the texture. arXiv preprint.</p>
+<p class="muted"><a href="https://arxiv.org/abs/2612.19466" target="_blank" rel="noopener">arXiv:2612.19466</a> · Technique: STEM, synchrotron XRD, ferroelectric switching measurements</p>
 </div>
 </section>
 
 <section id="learn">
-<h2>📘 Learn one thing: the Oliver-Pharr method</h2>
+<h2>📘 Learn one thing: the indentation size effect</h2>
 <div class="card">
-<svg class="fig" viewBox="0 0 640 300" role="img" aria-label="Load-displacement curve showing loading, unloading, stiffness S at peak, h_f, h_c and h_max">
-<g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea" stroke-linecap="round">
-<line x1="60" y1="260" x2="620" y2="260" stroke="#7a8899"/><line x1="60" y1="260" x2="60" y2="20" stroke="#7a8899"/>
-<text x="560" y="285">depth h</text><text x="6" y="30">load P</text>
-<path d="M60 260 Q300 240 480 50" fill="none" stroke="#ffb627" stroke-width="3"/>
-<path d="M480 50 Q440 200 380 260" fill="none" stroke="#22e07a" stroke-width="3"/>
-<line x1="500" y1="15" x2="405" y2="260" stroke="#d7e0ea" stroke-dasharray="5 5"/>
-<circle cx="480" cy="50" r="5" fill="#ffb627"/><text x="490" y="45">P_max</text>
-<text x="230" y="200" fill="#ffb627">loading</text><text x="455" y="170" fill="#22e07a">unloading</text>
-<text x="505" y="110">slope = S</text>
-<line x1="480" y1="50" x2="480" y2="262" stroke="#7a8899" stroke-dasharray="2 4"/>
-<text x="372" y="278">h_f</text><text x="470" y="278">h_max</text>
-<line x1="430" y1="262" x2="430" y2="248" stroke="#ff4d5e" stroke-width="2"/><text x="418" y="243" fill="#ff4d5e">h_c</text>
-</g></svg><p class="credit">Schematic drawn for this feed. h_c sits between h_f and h_max: h_c = h_max - 0.75 P_max/S.</p>
+<svg class="fig" viewBox="0 0 640 280" role="img" aria-label="Indentation size effect: hardness versus depth, and the Nix-Gao linear plot"><g font-family="JetBrains Mono,monospace" font-size="13" fill="#d7e0ea">
+<line x1="60" y1="230" x2="330" y2="230" stroke="#7a8899"/><line x1="60" y1="230" x2="60" y2="20" stroke="#7a8899"/>
+<text x="250" y="252">depth h</text><text x="0" y="30">H</text>
+<path d="M66.9,31.9 L69.5,54.0 L72.0,68.2 L74.5,78.2 L77.1,85.6 L79.6,91.3 L82.1,95.9 L84.6,99.7 L87.2,102.8 L89.7,105.5 L92.2,107.8 L94.8,109.8 L97.3,111.6 L99.8,113.1 L102.4,114.5 L104.9,115.8 L107.4,116.9 L110.0,117.9 L112.5,118.8 L115.0,119.7 L117.5,120.5 L120.1,121.2 L122.6,121.8 L125.1,122.5 L127.7,123.0 L130.2,123.6 L132.7,124.1 L135.3,124.6 L137.8,125.0 L140.3,125.4 L142.9,125.8 L145.4,126.2 L147.9,126.5 L150.4,126.8 L153.0,127.2 L155.5,127.5 L158.0,127.7 L160.6,128.0 L163.1,128.3 L165.6,128.5 L168.2,128.8 L170.7,129.0 L173.2,129.2 L175.8,129.4 L178.3,129.6 L180.8,129.8 L183.3,130.0 L185.9,130.1 L188.4,130.3 L190.9,130.5 L193.5,130.6 L196.0,130.8 L198.5,130.9 L201.1,131.1 L203.6,131.2 L206.1,131.3 L208.7,131.5 L211.2,131.6 L213.7,131.7 L216.2,131.8 L218.8,131.9 L221.3,132.0 L223.8,132.1 L226.4,132.2 L228.9,132.3 L231.4,132.4 L234.0,132.5 L236.5,132.6 L239.0,132.7 L241.5,132.8 L244.1,132.9 L246.6,133.0 L249.1,133.0 L251.7,133.1 L254.2,133.2 L256.7,133.3 L259.3,133.3 L261.8,133.4 L264.3,133.5 L266.9,133.5 L269.4,133.6 L271.9,133.7 L274.4,133.7 L277.0,133.8 L279.5,133.9 L282.0,133.9 L284.6,134.0 L287.1,134.0 L289.6,134.1 L292.2,134.1 L294.7,134.2 L297.2,134.2 L299.8,134.3 L302.3,134.3 L304.8,134.4 L307.3,134.4 L309.9,134.5 L312.4,134.5 L314.9,134.6 L317.5,134.6 L320.0,134.7" fill="none" stroke="#ffb627" stroke-width="3"/>
+<line x1="60" y1="139.1" x2="330" y2="139.1" stroke="#22e07a" stroke-dasharray="5 5"/><text x="250" y="131.1" fill="#22e07a">H₀ (bulk)</text>
+<text x="90" y="50" fill="#ffb627">shallow: harder</text>
+<line x1="380" y1="230" x2="630" y2="230" stroke="#7a8899"/><line x1="380" y1="230" x2="380" y2="20" stroke="#7a8899"/>
+<text x="560" y="252">1/h</text><text x="345" y="30">H²</text>
+<line x1="380.0" y1="188.3" x2="620.0" y2="38.3" stroke="#22e07a" stroke-width="2"/><circle cx="400.0" cy="175.8" r="4" fill="#ffb627"/><circle cx="420.0" cy="163.3" r="4" fill="#ffb627"/><circle cx="460.0" cy="138.3" r="4" fill="#ffb627"/><circle cx="500.0" cy="113.3" r="4" fill="#ffb627"/><circle cx="540.0" cy="88.3" r="4" fill="#ffb627"/><circle cx="580.0" cy="63.3" r="4" fill="#ffb627"/>
+<text x="392" y="210.3" fill="#22e07a" font-size="11">intercept = H₀²</text><text x="470" y="80" fill="#22e07a" font-size="11">slope = H₀² h*</text>
+<text x="0" y="276" fill="#7a8899" font-size="11">Left: H = H₀√(1 + h*/h). Right: the same data replotted as H² vs 1/h is a straight line.</text></g></svg><p class="credit">Schematic curves from the Nix-Gao equation, drawn for this feed. Units are arbitrary.</p>
 
-<p>Nearly every nanoindentation hardness and modulus number you read, including the C60 result above, comes from the Oliver-Pharr method (1992). The problem it solves: at the nanoscale you can't image the indent to measure its area, so you have to get contact area from the load-displacement curve itself.</p>
-<p><b>The key idea:</b> unloading is mostly elastic. Fit the top of the unloading curve to a power law and take its slope at peak load. That slope is the contact stiffness <i>S</i> = dP/dh.</p>
-<p><b>Contact depth.</b> The surface around the indenter sinks in elastically, so the depth actually in contact is less than the maximum depth:</p>
-<div class="eq">h_c = h_max − ε · P_max / S      (ε ≈ 0.75 for a Berkovich tip)</div>
-<p><b>Area, hardness and modulus.</b> For an ideal Berkovich tip A = 24.5 h_c². In practice you calibrate a tip "area function" on fused silica because real tips are blunt. Then:</p>
-<div class="eq">H   = P_max / A
-E_r = (√π / 2β) · S / √A        (β ≈ 1.034 for Berkovich)
-1/E_r = (1 − ν²)/E + (1 − ν_i²)/E_i   (diamond: E_i = 1141 GPa, ν_i = 0.07)</div>
-<p><b>The figure to picture:</b> a load-displacement curve. Loading rises to P_max, then unloading drops steeply and ends at a residual depth h_f. The tangent to the top of the unloading branch gives S, and extending that tangent down to zero load is the basis of the h_c correction.</p>
-<p><b>Where it breaks:</b> it assumes sink-in. Soft, barely work-hardening metals <i>pile up</i> around the tip instead, so the true contact area is larger than the method assumes and H and E come out too high, sometimes by a lot. Thin films on substrates are the other big trap, and that's coming up in a later lesson.</p>
-<div class="try"><b>Why it matters:</b> Once you know where S, h_c and A come from, you can read a nanoindentation paper critically. Check how the area function was calibrated, whether pile-up was checked (AFM of the indent), and how deep they went relative to film thickness.</div>
-<p class="muted">Go deeper: <a href="https://doi.org/10.1557/JMR.1992.1564" target="_blank">Oliver &amp; Pharr, J. Mater. Res. 7, 1564 (1992)</a> · <a href="https://doi.org/10.1557/jmr.2004.19.1.3" target="_blank">their 2004 review of refinements</a></p>
-<p class="muted">Next in this track: the indentation size effect.</p>
+<p>Last time, Oliver-Pharr gave you hardness from a load-displacement curve. Run that analysis at several depths on a clean metal crystal and you'll find something awkward: <b>hardness goes up as the indent gets shallower</b>. A 100 nm indent can read twice the hardness of a 2 µm one in the same material. That's the indentation size effect (ISE).</p>
+<p><b>Why it happens:</b> the self-similar pyramid leaves a permanent impression, and accommodating that shape change requires <i>geometrically necessary dislocations</i> (GNDs) under the indent. Their density scales roughly as 1/h, so shallower indents pack more dislocations into a smaller volume. More dislocations means more obstacles to slip, which means higher flow stress (Taylor hardening, τ ∝ √ρ).</p>
+<p><b>The Nix-Gao model</b> (1998) turns this into one equation:</p>
+<div class="eq">H = H₀ · √(1 + h*/h)      →      H² = H₀² + H₀² h* · (1/h)</div>
+<p>H₀ is the hardness at infinite depth (the bulk value), and h* is a material length scale, often around a micrometer for soft annealed metals and much smaller for hard or heavily worked ones. The practical trick is on the right: <b>plot H² against 1/h</b>. If the ISE is the GND mechanism, you get a straight line whose intercept gives H₀² and whose slope gives h*.</p>
+<p><b>Where it bends:</b> at the very shallowest depths, often under about 100 nm, the data usually falls <i>below</i> the line, because the plastic zone is so small that the GND density saturates. Tip rounding, surface roughness and oxide layers distort that range too. In thin films the ISE gets tangled with substrate effects, which is the next lesson.</p>
+<div class="try"><b>Why it matters:</b> A single hardness number from a shallow indent isn't a material property. When a paper reports hardness, check the depth, look for an H² vs 1/h plot or a depth series, and compare like with like.</div>
+<p class="muted">Go deeper: <a href="https://doi.org/10.1016/S0022-5096(97)00086-0" target="_blank" rel="noopener">Nix &amp; Gao, J. Mech. Phys. Solids 46, 411 (1998)</a> · <a href="https://doi.org/10.1146/annurev-matsci-070909-104456" target="_blank" rel="noopener">Pharr, Herbert &amp; Gao, Annu. Rev. Mater. Res. 40, 271 (2010)</a></p>
+<p class="muted">Next in this track: substrate effects in thin-film indentation.</p>
 </div>
 </section>
 </div>
 
-<!-- ===================== STOCKS ===================== -->
 <div id="stocks" class="hidden">
 <section id="holdings">
 <h2>📈 Your holdings</h2>
-<p class="muted">Markets were closed Saturday and Sunday. These are the closes from <b>Friday, Dec 18, 2026, 4:00 PM ET</b>, which was also a quadruple-witching day. Prices come from <a href="https://stockanalysis.com" target="_blank">StockAnalysis.com</a> daily history unless noted. This is the first run, so there's no "since last run" change yet.</p>
+<p class="muted">Markets are open: this run is from <b>Monday, Dec 21, about 1:30 PM ET</b>, so there's no new close yet. Friday's closes are the last confirmed prices. Monday figures are from midday market coverage where I could find them. It's a holiday-shortened week with PCE inflation data ahead.<sup><a href="https://www.tipranks.com/news/stock-market-today-dec-21-holiday-shortened-week-kicks-off-with-pce-data-ahead" target="_blank" rel="noopener">[7]</a></sup></p>
 <div class="card">
-<p><b>Market:</b> S&amp;P 500 <span class="up">+1.46%</span> to 7,301.33 and Nasdaq <span class="up">+1.92%</span> to 24,888.18, a third straight up day. Mega-cap tech led the gains, while Micron's soft guidance dragged memory stocks.<sup><a href="https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html" target="_blank">[Yahoo]</a></sup></p>
-<div class="bars" role="img" aria-label="Day percent change by ticker"><span>WULF</span><span class="t"><span class="z"></span><i style="left:50%;width:45.0%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+9.00%</span><span>RIVN</span><span class="t"><span class="z"></span><i style="left:50%;width:31.75%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+6.35%</span><span>RIOT</span><span class="t"><span class="z"></span><i style="left:50%;width:24.85%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+4.97%</span><span>RTX</span><span class="t"><span class="z"></span><i style="left:50%;width:13.0%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+2.60%</span><span>NVDA</span><span class="t"><span class="z"></span><i style="left:50%;width:12.5%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+2.50%</span><span>RACE</span><span class="t"><span class="z"></span><i style="left:50%;width:10.65%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+2.13%</span><span>AMZN</span><span class="t"><span class="z"></span><i style="left:50%;width:9.55%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+1.91%</span><span>WDC</span><span class="t"><span class="z"></span><i style="left:30.349999999999998%;width:19.650000000000002%;background:#ff4d5e"></i></span><span style="color:#ff4d5e;text-align:right">-3.93%</span><span>LRCX</span><span class="t"><span class="z"></span><i style="left:27.05%;width:22.95%;background:#ff4d5e"></i></span><span style="color:#ff4d5e;text-align:right">-4.59%</span></div>
-<table>
-<tr><th>Ticker</th><th>Close</th><th>Day $</th><th>Day %</th></tr>
-<tr><td>WULF</td><td>11.24</td><td class="up">+0.93</td><td class="up">+9.0%</td></tr>
-<tr><td>RIVN</td><td>12.57</td><td class="up">+0.75</td><td class="up">+6.35%</td></tr>
-<tr><td>RIOT</td><td>18.39</td><td class="up">+0.87</td><td class="up">+4.97%</td></tr>
-<tr><td>LRCX</td><td>≈190.49*</td><td class="down">−9.16</td><td class="down">−4.59%</td></tr>
-<tr><td>WDC</td><td>365.10</td><td class="down">−14.93</td><td class="down">−3.93%</td></tr>
-<tr><td>RTX</td><td>201.70</td><td class="up">+5.11</td><td class="up">+2.60%</td></tr>
-<tr><td>NVDA</td><td>141.22</td><td class="up">+3.45</td><td class="up">+2.50%</td></tr>
-<tr><td>RACE</td><td>395.89</td><td class="up">+8.27</td><td class="up">+2.13%</td></tr>
-<tr><td>AMZN</td><td>264.38</td><td class="up">+4.95</td><td class="up">+1.91%</td></tr>
+<p><b>Market at 11:36 AM ET:</b> S&amp;P 500 <span class="up">+0.45%</span> to 7,334, Dow <span class="up">+0.39%</span> to 49,768, Nasdaq <span class="up">+0.16%</span> to 24,928. Chip-equipment makers fell on the Senate's chip export bill, and bitcoin fell about 3.5%.<sup><a href="https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026" target="_blank" rel="noopener">[3]</a></sup></p>
+<div class="bars" role="img" aria-label="Monday moves available so far"><span>AMZN</span><span class="t"><span class="z"></span><i style="left:50%;width:23.333333333333332%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+1.4%</span><span>NVDA</span><span class="t"><span class="z"></span><i style="left:50%;width:3.3333333333333335%;background:#22e07a"></i></span><span style="color:#22e07a;text-align:right">+0.2%</span><span>LRCX</span><span class="t"><span class="z"></span><i style="left:20.0%;width:30.0%;background:#ff4d5e"></i></span><span style="color:#ff4d5e;text-align:right">-1.8%</span></div><p class="credit">Monday moves found so far, not at the same moment: AMZN and NVDA at 11:36 AM ET, LRCX premarket. The other 6 weren't available.</p>
+<table class="stack">
+<tr><th>Ticker</th><th>Fri close</th><th>Mon so far</th><th>Mon %</th></tr>
+<tr><td>AMZN</td><td>264.38</td><td>268.19</td><td class="up">+1.4%</td></tr>
+<tr><td>NVDA</td><td>141.22</td><td>141.52</td><td class="up">+0.2%</td></tr>
+<tr><td>LRCX</td><td>≈190.49</td><td>premarket</td><td class="down">−1.8%</td></tr>
+<tr><td>WULF</td><td>11.24</td><td>opened 11.24</td><td class="">n/a</td></tr>
+<tr><td>RIOT</td><td>18.39</td><td>price unavailable</td><td class="">n/a</td></tr>
+<tr><td>WDC</td><td>365.10</td><td>price unavailable</td><td class="">n/a</td></tr>
+<tr><td>RTX</td><td>201.70</td><td>price unavailable</td><td class="">n/a</td></tr>
+<tr><td>RACE</td><td>395.89</td><td>price unavailable</td><td class="">n/a</td></tr>
+<tr><td>RIVN</td><td>12.57</td><td>price unavailable</td><td class="">n/a</td></tr>
 </table>
-<p class="muted">*I couldn't get a published LRCX close. The −4.59% is from <a href="https://www.tradingkey.com/news/market-movers/262354651-market-movers-lrcx-20261218" target="_blank">TradingKey</a> and the $199.65 prior close is from <a href="https://www.marketbeat.com/instant-alerts/price-lam-research-nasdaq-lrcx-stock-price-down-13-on-analyst-downgrade-2026-12-18/" target="_blank">MarketBeat</a>, so the close shown is implied, not quoted. WULF's close and move are from <a href="https://www.gurufocus.com/news/9264966/terawulf-wulf-up-90-gf-value-640-vs-1124" target="_blank">GuruFocus</a>, with a $10.31 Dec 17 close from <a href="https://data.finzdata.com/stock/wulf" target="_blank">FinzData</a>.</p>
+<p class="muted">Sorted by Monday move where known. "Price unavailable" means I couldn't find a reliable Monday quote, not that the stock is flat.</p>
 </div>
 </section>
-
 <section>
 <div class="card">
-<h3>WULF · TeraWulf <span class="up">+9.0%</span></h3>
-<p>There was no company announcement on Friday itself. The stock bounced from a morning dip (it traded near $10.09, down 2%, early on) to close up 9%, extending a one-week gain of about 21.6%. The backdrop is supportive. TeraWulf priced $5.25B of 10.25% senior secured notes due 2031 to fund its Anthropic-leased Kentucky data campus, with about $19B of expected rent over the lease. It also brought a 168 MW building online at Lake Mariner on Dec 16. GuruFocus reads the move as momentum-driven. <i>My interpretation:</i> the AI-hosting story is outweighing weaker bitcoin (around $45.5K). Confidence: medium.</p>
-<ul>
-<li><a href="https://247wallst.com/investing/2026/12/18/in-this-stressed-market-wed-defend-7-50-says-freedom-capitals-paul-meeks-terawulf-has-tumbled-14-in-a-month-as-it-lands-a-5-25-billion-bond-deal/" target="_blank">$5.25B bond deal; Freedom Capital keeps Buy, cuts target to $15 from $19</a>. The analyst says he'd "defend $7.50" in this market.</li>
-<li><a href="https://www.marketbeat.com/instant-alerts/analyst-terawulf-nasdaq-wulf-stock-gets-price-target-reduction-from-oppenheimer-2026-12-18/" target="_blank">Oppenheimer lowers its price target</a> to $20 and keeps its rating.</li>
-<li><a href="https://www.gurufocus.com/news/9264966/terawulf-wulf-up-90-gf-value-640-vs-1124" target="_blank">WULF up 9.0% to $11.24</a>, with momentum strong but fundamentals ranked weak.</li>
-</ul>
+<h3>AMZN · Amazon <span class="up">+1.4% midday</span></h3>
+<p>Up about 1.4% to $268.19 at 11:36 AM ET, ahead of the market. The Motley Fool ties the gain to Amazon's energy partnership with Vistra. The concrete recent news is that Texas regulators approved Amazon's 1.2 GW nuclear power deal at Vistra's Comanche Peak plant, ramping up from Q4 2027 under a 20-year agreement. That gives AWS data centers long-term power. Confidence: medium.<sup><a href="https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/" target="_blank" rel="noopener">[2]</a></sup></p>
+<ul><li><a href="https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/" target="_blank" rel="noopener">Texas PUC approves Comanche Peak and Amazon deal</a>: 1.2 GW, 20 years, with an obligation to cut usage within 30 minutes of a grid emergency</li></ul>
 </div>
-
 <div class="card">
-<h3>RIVN · Rivian <span class="up">+6.35%</span></h3>
-<p>No company news or filings. Rivian rode a broad consumer-discretionary rally (XLY up about 2%) and outperformed it, helped by better consumer sentiment (University of Michigan hit a 10-month high). Confidence: medium. This looks like a sector and beta move, not something Rivian-specific.</p>
-<ul>
-<li><a href="https://stockstotrade.com/news/rivian-automotive-inc-rivn-news-2026-12-18/" target="_blank">Rivian rises 6% as consumer stocks rally</a>, with no company catalyst reported.</li>
-</ul>
+<h3>NVDA · NVIDIA <span class="up">+0.2% midday</span></h3>
+<p>Up 1.4% premarket on heavy volume, then nearly flat at $141.52 by 11:36 AM ET. The Senate passed a bill tightening AI chip export controls to China on Sunday, and the House is expected to take it up quickly. Nvidia mostly shrugged it off, while chip-equipment makers took the hit. <i>My interpretation:</i> after Thursday's +11.8% and Friday's +2.5%, the stock is pausing. Confidence: medium.<sup><a href="https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026" target="_blank" rel="noopener">[3]</a></sup></p>
+<ul><li><a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026" target="_blank" rel="noopener">Chip export bill passes Senate, House vote expected</a>: equipment suppliers fall premarket, Nvidia rises</li></ul>
 </div>
-
 <div class="card">
-<h3>RIOT · Riot Platforms <span class="up">+4.97%</span></h3>
-<p>Two straight up days (+4.66% Thursday too). On Thursday, bitcoin rebounded about 7% to above $45K from near three-year lows, a chip-led Nasdaq rally lifted AI-adjacent miners (AMD is a data-center tenant at Riot's Rockdale site), and KeyBanc started coverage at Overweight with a $33 target. Friday added to that even though bitcoin dipped slightly. Confidence: medium.</p>
-<ul>
-<li><a href="https://kalkine.com/news/technology/riot-platforms-nasdaqriot-stock-rises-9-today-as-bitcoin-rebounds-and-chip-led-rally-lifts-miners" target="_blank">RIOT jumps on bitcoin rebound, chip rally and KeyBanc initiation</a> (Dec 17).</li>
-</ul>
+<h3>LRCX · Lam Research <span class="down">−1.8% premarket</span></h3>
+<p>Down 1.8% premarket, the worst of the chip-equipment group (KLA −1.6%, Applied Materials −1.4%), on the Senate-passed export bill. China is about 35% of Lam's revenue, so tighter export rules hit it directly. That comes on top of Friday's −4.6% on Micron's capex cut. No midday price was available. Confidence: high on the export-bill link.<sup><a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026" target="_blank" rel="noopener">[3]</a></sup></p>
 </div>
-
 <div class="card">
-<h3>LRCX · Lam Research <span class="down">−4.59%</span></h3>
-<p>Fell with chip-equipment stocks after Micron (Dec 17) said it would keep first-half capex near $24B, below its earlier plan, and warned of softer NAND demand. Less memory capacity spending is directly bad for Lam. Susquehanna also cut its target to $435 from $475, keeping its positive rating. Quad-witching volume and year-end profit-taking likely added to the drop. Confidence: high on the Micron link.</p>
-<ul>
-<li><a href="https://www.gurufocus.com/news/9264394/lam-research-stocks-fall-242-as-micron-trims-its-firsthalf-capex-plan" target="_blank">Lam falls as Micron trims first-half capex plan</a></li>
-<li><a href="https://www.marketbeat.com/instant-alerts/price-lam-research-nasdaq-lrcx-stock-price-down-13-on-analyst-downgrade-2026-12-18/" target="_blank">Susquehanna cuts target to $435</a></li>
-<li><a href="https://www.tradingkey.com/news/market-movers/262354651-market-movers-lrcx-20261218" target="_blank">Drivers: memory capex, China export controls (about 35% of revenue), quad witching</a></li>
-</ul>
+<h3>WULF · TeraWulf <span class="muted">price unavailable</span></h3>
+<p>Cantor Fitzgerald cut its price target to $20 from $28 and kept Overweight, the third target cut in a week after Freedom Capital and Oppenheimer. The stock opened at $11.24, flat with Friday's close. Bitcoin was down about 3.5% to $45,173 midday, which usually weighs on miners, but TeraWulf's story is now mostly its AI data-center leases. Confidence: low on direction today.<sup><a href="https://www.marketbeat.com/instant-alerts/analyst-terawulf-nasdaq-wulf-given-new-2000-price-target-at-cantor-fitzgerald-2026-12-21/" target="_blank" rel="noopener">[4]</a></sup><sup><a href="https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/" target="_blank" rel="noopener">[1]</a></sup></p>
+<ul><li><a href="https://www.marketbeat.com/instant-alerts/analyst-terawulf-nasdaq-wulf-given-new-2000-price-target-at-cantor-fitzgerald-2026-12-21/" target="_blank" rel="noopener">Cantor cuts target to $20 from $28, keeps Overweight</a>: consensus target $23.71</li></ul>
 </div>
-
 <div class="card">
-<h3>WDC · Western Digital <span class="down">−3.93%</span></h3>
-<p>Dragged down by Micron's outlook. Micron said export controls, data-center financing limits and weak China consumer demand will hit near-term NAND demand harder than DRAM. Storage peers Sandisk and Seagate also fell. This followed big gains of +11.1% and +9.3% on Wednesday and Thursday, so some of it is giving back a sharp run. WDC is still up about 110% year to date. Confidence: high.</p>
-<ul>
-<li><a href="https://247wallst.com/investing/2026/12/18/stanley-druckenmiller-opened-a-new-western-digital-stake-in-the-third-quarter-today-its-sliding-5-on-microns-demand-warning/" target="_blank">WDC slides on Micron's NAND demand warning</a></li>
-<li><a href="https://en.oninvest.com/article/micron-s-lack-of-optimism-dragged-down-the-entire-memory-sector-shares-plummeted" target="_blank">Sandisk, WDC and Seagate fall after Micron forecast</a></li>
-</ul>
+<h3>RIOT · Riot Platforms <span class="muted">price unavailable</span></h3>
+<p>No new company news since Friday. Bitcoin's ~3.5% drop Monday is a headwind for miners. Worth watching: a $573M Morgan Stanley bridge loan funding Riot's Rockdale AI build comes due Dec 31, and as of mid-December no replacement financing had been filed. Confidence: low.<sup><a href="https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/" target="_blank" rel="noopener">[1]</a></sup><sup><a href="https://www.tikr.com/blog/riot-platforms-slid-7-5-friday-its-573-million-bridge-loan-comes-due-december-31" target="_blank" rel="noopener">[5]</a></sup></p>
+<ul><li><a href="https://www.tikr.com/blog/riot-platforms-slid-7-5-friday-its-573-million-bridge-loan-comes-due-december-31" target="_blank" rel="noopener">Riot's $573M bridge loan comes due Dec 31</a> (Dec 14 analysis)</li></ul>
 </div>
-
 <div class="card">
-<h3>RTX · RTX Corp <span class="up">+2.60%</span></h3>
-<p>Raytheon won a $134M Army contract for Patriot radar support in Qatar. On its own that's too small to move a company this size. Tanker attacks lifted energy and defense-adjacent names that day, and the market was up 1.5%. <i>My interpretation:</i> market plus geopolitical tailwind. Confidence: low to medium.</p>
-<ul>
-<li><a href="https://www.gurufocus.com/news/9263728/rtx-unit-wins-134m-army-patriot-radar-support-contract" target="_blank">$134M Patriot radar support contract</a> (Doha, Qatar; runs to May 2029)</li>
-<li><a href="https://www.stocktitan.net/news/RTX/rtx-s-raytheon-awards-gm-defense-contract-for-tomahawk-zkfssvt3gv1y.html" target="_blank">Raytheon picks GM Defense for Tomahawk parts</a></li>
-</ul>
+<h3>WDC · Western Digital <span class="muted">price unavailable</span></h3>
+<p>No new company news. Memory names were soft premarket (Sandisk −1.1%, Micron −0.2% after Friday's −6.2%), so WDC likely trades with the group as Micron's weaker NAND outlook sinks in. <i>My interpretation</i>, with no Monday price to confirm. Confidence: low.<sup><a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026" target="_blank" rel="noopener">[3]</a></sup></p>
 </div>
-
 <div class="card">
-<h3>NVDA · NVIDIA <span class="up">+2.50%</span></h3>
-<p>Thursday was the big day: <b>+11.8%</b>, Nvidia's biggest gain since Jensen Huang's Nov 23 reinstatement as CEO, on reports of $17B Anthropic chip-financing talks and a chip-sector rebound. Friday added 2.5% even though it dipped premarket on Micron's guidance. Separately, the board's letter to Congress explained the reinstatement: no obvious successor, and talks with officials about national security. Confidence: high for Thursday, medium for Friday.</p>
-<ul>
-<li><a href="https://qz.com/nvidia-stock-anthropic-chip-talks-huang-gain-121726" target="_blank">Nvidia's biggest gain since Huang's return, on Anthropic chip talks</a></li>
-<li><a href="https://qz.com/nvidia-board-letter-congress-jensen-huang-reinstated-121826" target="_blank">Board tells Congress why it reinstated Huang</a></li>
-<li><a href="https://usnews.com/news/business/articles/2026-12-18/nvidia-shares-some-details-and-faces-more-questions-on-jensen-huangs-reinstatement-as-ceo" target="_blank">More questions on the reinstatement</a> (AP via US News)</li>
-</ul>
+<h3>RTX · RTX Corp <span class="muted">price unavailable</span></h3>
+<p>No new news since the last run. One item the last run missed: on Dec 17, Raytheon won a $1.9B contract to build a truck-mounted Patriot interceptor configuration for Germany, much bigger than the $134M Qatar award covered last time. Confidence: n/a, no price yet.<sup><a href="https://www.rtx.com/news/news-center/2026/12/17/rtxs-raytheon-awarded-1-9-billion-contract-to-produce-truck-mounted-patriot-int" target="_blank" rel="noopener">[6]</a></sup></p>
+<ul><li><a href="https://www.rtx.com/news/news-center/2026/12/17/rtxs-raytheon-awarded-1-9-billion-contract-to-produce-truck-mounted-patriot-int" target="_blank" rel="noopener">$1.9B truck-mounted Patriot contract for Germany</a> (Dec 17)</li></ul>
 </div>
-
 <div class="card">
-<h3>RACE · Ferrari <span class="up">+2.13%</span></h3>
-<p>On Dec 17, Ferrari finished its third buyback tranche (about €250M) and announced a fourth tranche of up to €250M, running Jan 4 to Mar 25, 2027, as part of a roughly €3.5B program through 2030. Buybacks are supportive but were expected. <i>My interpretation:</i> Friday's move mostly tracked the broad rally. Confidence: low to medium.</p>
-<ul>
-<li><a href="https://www.stocktitan.net/news/RACE/ferrari-n-v-completamento-della-terza-tranche-e-annuncio-della-cv9u0vdgv6bu.html" target="_blank">Third buyback tranche done; fourth tranche of up to €250M announced</a></li>
-</ul>
+<h3>RACE · Ferrari <span class="muted">price unavailable</span></h3>
+<p>No new company news since the fourth buyback tranche (up to €250M from Jan 4) covered last time. Confidence: n/a.</p>
 </div>
-
 <div class="card">
-<h3>AMZN · Amazon <span class="up">+1.91%</span></h3>
-<p>Up for a second day after +3.65% on Thursday's tech rebound. No Amazon-specific catalyst. It rose with the mega-cap group that led Friday's S&amp;P gain. In the background: Fortune 500 Bedrock spending rose nearly 7x year over year in Q3, and Amazon launched the open-weight Ergo model at re:Invent. Confidence: medium (sector and market).</p>
-<ul>
-<li><a href="https://www.heygotrade.com/en/news/amazon-amzn-stock-news-december-18-2026/" target="_blank">AMZN up 3.7% Dec 17 on the tech rally</a></li>
-<li><a href="https://247wallst.com/investing/2026/12/18/jim-cramer-says-amazon-stock-is-due-for-a-breakout/" target="_blank">Cramer: Amazon "due for a breakout"</a></li>
-<li><a href="https://www.gurufocus.com/news/9261875/amazon-amzn-stock-rises-as-ceo-sees-aws-reaching-1-trillion-in-revenue" target="_blank">CEO sees AWS reaching $1T in revenue</a></li>
-</ul>
+<h3>RIVN · Rivian <span class="muted">price unavailable</span></h3>
+<p>No new company news since Friday's 6% jump on the consumer-stock rally. Confidence: n/a.</p>
 </div>
 </section>
 <p class="muted"><b>For information only, not financial advice.</b></p>
 </div>
 
 <footer>
-<p><b>About today's sources:</b> BuildPartner isn't connected yet (setup is at buildpartner.ai/install). X and Instagram were covered through web search and aggregator coverage, and YouTube's RSS feeds were blocked, so podcast RSS feeds were used instead. Some posts will have been missed.</p>
-<p><b>Roster note:</b> Cat Wu and Thariq both left Claude Code for OpenAI in November, so their posts will be about OpenAI's products from now on. Andrew Wang's handle still isn't confirmed.</p>
-<p>Generated Dec 20, 2026 · first run (covers Dec 17 to 20)</p>
+<p><b>About today's sources:</b> BuildPartner still isn't connected (setup is at buildpartner.ai/install), so X and Instagram came from web search and aggregator coverage. YouTube came from episode pages. Some posts will have been missed.</p>
+<p><b>Roster note:</b> Cat Wu and Thariq are at OpenAI now. Andrew Wang's handle still isn't confirmed.</p>
+<p>Generated Dec 21, 2026, about 1:30 PM ET · covers Dec 20 to 21 · <a href="archive/2026-12-20.html">Yesterday's feed</a></p>
 </footer>
 </main>
 
@@ -464,6 +439,16 @@ $('b-stocks').addEventListener('click',()=>{show('stocks');scrollTo(0,0);close()
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{show(a.dataset.t);close()}));
 $('menu').addEventListener('click',e=>{e.stopPropagation();const o=document.body.classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!$('side').contains(e.target))close()});
+}
+</script>
+<script>
+{
+const S=[8, 5, 3, 6, 4, 9, 2, 7, 1, 2, 6, 4, 1, 7, 8, 3, 5, 9, 9, 1, 7, 2, 5, 3, 6, 4, 8, 3, 4, 9, 7, 6, 5, 8, 1, 2, 1, 8, 6, 4, 9, 2, 7, 3, 5, 5, 7, 2, 8, 3, 1, 9, 6, 4, 7, 9, 8, 5, 1, 6, 4, 2, 3, 6, 2, 1, 3, 8, 4, 5, 9, 7, 4, 3, 5, 9, 2, 7, 1, 8, 6];const q=i=>document.getElementById('sq'+i);
+const K='feed-sudoku-2026-12-21';
+try{const v=JSON.parse(localStorage.getItem(K)||'{}');for(const k in v){const e=q(k);if(e)e.value=v[k]}}catch(e){}
+document.getElementById('sudoku').addEventListener('input',e=>{const t=e.target;t.value=t.value.replace(/[^1-9]/g,'');t.classList.remove('bad');try{const v={};document.querySelectorAll('#sudoku input[id]').forEach(x=>{if(x.value)v[x.id.slice(2)]=x.value});localStorage.setItem(K,JSON.stringify(v))}catch(err){}});
+document.getElementById('sq-check').addEventListener('click',()=>{let wrong=0,empty=0;document.querySelectorAll('#sudoku input[id]').forEach(x=>{const i=+x.id.slice(2);if(!x.value)empty++;else if(+x.value!==S[i]){wrong++;x.classList.add('bad')}});document.getElementById('sq-msg').textContent=wrong?wrong+' wrong (in red)':(empty?'No mistakes so far, '+empty+' to go':'Solved!')});
+document.getElementById('sq-clear').addEventListener('click',()=>{document.querySelectorAll('#sudoku input[id]').forEach(x=>{x.value='';x.classList.remove('bad')});try{localStorage.removeItem(K)}catch(e){};document.getElementById('sq-msg').textContent=''});
 }
 </script>
 </body>
